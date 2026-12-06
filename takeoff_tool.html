@@ -304,13 +304,17 @@ function analyze(E){
   const legendTextSet=new Set([pair.h,pair.d,...desc,...legT]);
   const rows=[];
   const pad=intra*0.8;
+  const gb=groups.map(()=>({y0:0,y1:0}));
   const S0=[...legI].sort((a,b)=>b.y-a.y);
   const sp=[];for(let i=1;i<S0.length;i++)sp.push(S0[i-1].y-S0[i].y);
   const symPitch=median(sp.filter(x=>x>1e-6))||intra;
   const sameY=Math.max(intra*0.9,symPitch*0.5);
   const cluster=syms=>{const A=[...syms].sort((a,b)=>b.y-a.y);const cl=[];for(const q of A){const last=cl[cl.length-1];if(last&&Math.abs(last[0].y-q.y)<sameY)last.push(q);else cl.push([q])}return cl};
-  for(const gr of groups){
+  for(let gi=0;gi<groups.length;gi++){
+    const gr=groups[gi];
+    const pushRow=(o)=>{o.gi=gi;rows.push(o)};
     const ymax=gr[0].y,ymin=gr[gr.length-1].y;
+    gb[gi]={y0:ymin-pad,y1:ymax+pad};
     const text=gr.map(e=>e.t).join(' ');
     const symsAll=legI.filter(e=>e.y<=ymax+pad*1.5&&e.y>=ymin-pad*1.5);
     const cl=cluster(symsAll).filter(c=>{const cy=c.reduce((a,q)=>a+q.y,0)/c.length;return cy>=ymin-intra*0.5&&cy<=ymax+intra*0.5});
@@ -323,19 +327,30 @@ function analyze(E){
         if(!buck[i].length)continue;
         const tt=buck[i].map(e=>e.t).join(' ');
         const nm=[...new Set(cl[i].sort((a,b)=>b.y-a.y).map(q=>q.name))];
-        for(const n of nm)rows.push({kind:'block',code:n,desc:tt,conf:nm.length>1?'med':'high',note:nm.length>1?'shared':''});
+        for(const n of nm)pushRow({kind:'block',code:n,desc:tt,conf:nm.length>1?'med':'high',note:nm.length>1?'shared':''});
       }
       continue;
     }
     const syms=symsAll;
     if(syms.length){
       const names=[...new Set(syms.sort((a,b)=>b.y-a.y).map(q=>q.name))];
-      for(const n of names)rows.push({kind:'block',code:n,desc:text,conf:names.length>1?'med':'high',note:names.length>1?'shared':''});
+      for(const n of names)pushRow({kind:'block',code:n,desc:text,conf:names.length>1?'med':'high',note:names.length>1?'shared':''});
     }else{
       const ts=legT.filter(e=>e.y<=ymax+pad*2&&e.y>=ymin-pad*2&&e.t.length<=14).sort((a,b)=>b.y-a.y);
-      if(ts.length){rows.push({kind:'text',code:ts.map(t=>t.t).join(' '),parts:ts.map(t=>t.t),desc:text,conf:'med',note:''})}
-      else rows.push({kind:'none',code:'?',desc:text,conf:'low',note:'nosym'});
+      if(ts.length){pushRow({kind:'text',code:ts.map(t=>t.t).join(' '),parts:ts.map(t=>t.t),desc:text,conf:'med',note:''})}
+      else pushRow({kind:'none',code:'?',desc:text,conf:'low',note:'nosym'});
     }
+  }
+  for(let i=1;i<gb.length;i++){
+    const mid=(gb[i-1].y0+gb[i].y1)/2;
+    if(gb[i].y1>mid)gb[i].y1=mid;
+    if(gb[i-1].y0<mid)gb[i-1].y0=mid;
+  }
+  const cellX0=bandL,cellX1=descX-D*0.02;
+  for(const r of rows){
+    if(typeof r.gi!=='number')continue;
+    const b=gb[r.gi];if(!b)continue;
+    r.cell={x0:cellX0,y0:b.y0,x1:cellX1,y1:b.y1};
   }
   // legend symbols not claimed by any group
   const claimed=new Set(rows.filter(r=>r.kind==='block').map(r=>r.code));
@@ -401,13 +416,23 @@ const tc=n=>'#'+(n&0xffffff).toString(16).padStart(6,'0');
 const mul=(m,n)=>[m[0]*n[0]+m[2]*n[1],m[1]*n[0]+m[3]*n[1],m[0]*n[2]+m[2]*n[3],m[1]*n[2]+m[3]*n[3],m[0]*n[4]+m[2]*n[5]+m[4],m[1]*n[4]+m[3]*n[5]+m[5]];
 const ap=(m,p)=>[m[0]*p[0]+m[2]*p[1]+m[4],m[1]*p[0]+m[3]*p[1]+m[5]];
 const arcPts=(cx,cy,r,a0,a1,ccw=true,n=24)=>{let d=a1-a0;if(ccw){while(d<=0)d+=360}else{while(d>=0)d-=360}const k=Math.max(4,Math.ceil(Math.abs(d)/360*n));const o=[];for(let i=0;i<=k;i++){const a=(a0+d*i/k)*Math.PI/180;o.push([cx+r*Math.cos(a),cy+r*Math.sin(a)])}return o};
-const bulgePts=(p,q,b)=>{if(!b)return [q];const dx=q[0]-p[0],dy=q[1]-p[1],ch=Math.hypot(dx,dy);if(!ch)return [q];const th=4*Math.atan(b);const r=ch/(2*Math.sin(th/2));const mx=(p[0]+q[0])/2,my=(p[1]+q[1])/2;const h=r*Math.cos(th/2);const nx=-dy/ch,ny=dx/ch;const cx=mx+nx*h*Math.sign(1)*1,cy=my+ny*h;
-  // centre sign depends on bulge sign
-  const s=b>0?1:-1;const c2x=mx-s*nx*Math.abs(h)*Math.sign(Math.cos(th/2))*-1*-1,c2y=my-s*ny*Math.abs(h)*Math.sign(Math.cos(th/2))*-1*-1;
-  const ccx=mx+(b>0?-1:1)*nx*Math.abs(r)*Math.cos(Math.abs(th)/2)*(Math.abs(th)>Math.PI?-1:1)*-1,ccy=my+(b>0?-1:1)*ny*Math.abs(r)*Math.cos(Math.abs(th)/2)*(Math.abs(th)>Math.PI?-1:1)*-1;
-  const R=Math.abs(r);let a0=Math.atan2(p[1]-ccy,p[0]-ccx),a1=Math.atan2(q[1]-ccy,q[0]-ccx);let d=a1-a0;if(b>0){while(d<=0)d+=2*Math.PI}else{while(d>=0)d-=2*Math.PI}
-  const k=Math.max(2,Math.ceil(Math.abs(d)/(Math.PI/12)));const o=[];for(let i=1;i<=k;i++){const a=a0+d*i/k;o.push([ccx+R*Math.cos(a),ccy+R*Math.sin(a)])}o[o.length-1]=q;return o};
-
+const bulgePts=(p,q,b)=>{
+  if(!b)return [q];
+  const dx=q[0]-p[0],dy=q[1]-p[1],c=Math.hypot(dx,dy);
+  if(!c)return [q];
+  const th=4*Math.atan(b);
+  if(!isFinite(th)||Math.abs(th)<1e-6)return [q];
+  const d=(c/2)/Math.tan(th/2);
+  const nx=-dy/c,ny=dx/c;
+  const cx=(p[0]+q[0])/2+nx*d,cy=(p[1]+q[1])/2+ny*d;
+  const R=Math.hypot(p[0]-cx,p[1]-cy);
+  if(!isFinite(R)||R<=0)return [q];
+  const a0=Math.atan2(p[1]-cy,p[0]-cx);
+  const k=Math.max(2,Math.ceil(Math.abs(th)/(Math.PI/12)));
+  const o=[];
+  for(let i=1;i<=k;i++){const a=a0+th*i/k;o.push([cx+R*Math.cos(a),cy+R*Math.sin(a)])}
+  o[o.length-1]=q;
+  return o};
 function parseBlocks(text){
   const L=text.split(/\r?\n/);const pairs=[];for(let i=0;i+1<L.length;i+=2)pairs.push([parseInt(L[i].trim(),10),L[i+1].replace(/\r$/,'')]);
   let sec='';const layers={};const blocks={};blocks['*MODEL']={name:'*MODEL',base:[0,0],ents:[]};let curB=null,cur=null,inTable='',curL=null;
@@ -508,23 +533,27 @@ function collect(def,blocks,layers,M,inherit,depth,out){
     }
   }
 }
-function thumbSVG(name,pb){
-  const def=pb.blocks[name];if(!def)return null;
-  // POLYLINE/VERTEX assembly
-  const ents=[];let pl=null;
-  for(const e of def.ents){
-    if(e.type==='POLYLINE'){pl={type:'LWPOLYLINE',codes:[...e.codes.filter(x=>x[0]!==10&&x[0]!==20&&x[0]!==42)]};ents.push(pl)}
+function polyAssemble(ents){
+  const out=[];let pl=null;
+  for(const e of ents){
+    if(e.type==='POLYLINE'){pl={type:'LWPOLYLINE',codes:[...e.codes.filter(x=>x[0]!==10&&x[0]!==20&&x[0]!==42)]};out.push(pl)}
     else if(e.type==='VERTEX'&&pl){pl.codes.push([10,g(e.codes,10,'0')],[20,g(e.codes,20,'0')]);const b=g(e.codes,42);if(b!==undefined)pl.codes.push([42,b])}
     else if(e.type==='SEQEND')pl=null;
-    else ents.push(e);
+    else out.push(e);
   }
-  const d2={...def,ents};
-  const out={items:[],n:0};collect(d2,pb.blocks,pb.layers,[1,0,0,1,0,0],null,0,out);
-  const items=out.items.filter(it=>it.pts.length>=2&&it.pts.every(p=>isFinite(p[0])&&isFinite(p[1])));
-  if(!items.length)return null;
+  return out;
+}
+function itemsFrom(def,pb){
+  const out={items:[],n:0};
+  collect(def,pb.blocks,pb.layers,[1,0,0,1,0,0],null,0,out);
+  return out.items.filter(it=>it.pts.length>=2&&it.pts.every(p=>isFinite(p[0])&&isFinite(p[1])));
+}
+function renderItems(items){
+  if(!items||!items.length)return null;
   let x0=1e300,y0=1e300,x1=-1e300,y1=-1e300;
   for(const it of items)for(const p of it.pts){x0=Math.min(x0,p[0]);x1=Math.max(x1,p[0]);y0=Math.min(y0,p[1]);y1=Math.max(y1,p[1])}
-  const w=x1-x0,h=y1-y0,sz=Math.max(w,h);if(!(sz>0))return null;
+  const w=x1-x0,h=y1-y0,sz=Math.max(w,h);
+  if(!(sz>0)||!isFinite(sz))return null;
   const pad=sz*0.06;const vx=x0-pad-(sz-w)/2,vy=-y1-pad-(sz-h)/2,vs=sz+2*pad;
   const f=n=>Math.round(n*1000)/1000;
   let s=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${f(vx)} ${f(vy)} ${f(vs)} ${f(vs)}" width="40" height="40" preserveAspectRatio="xMidYMid meet">`;
@@ -534,6 +563,95 @@ function thumbSVG(name,pb){
   for(const it of texts){const esc=it.text.replace(/&/g,'&amp;').replace(/</g,'&lt;');s+=`<text x="${f(it.x)}" y="${f(-it.y)}" font-size="${f(it.h)}" fill="${it.col}" font-family="sans-serif" textLength="${f(it.w)}" lengthAdjust="spacingAndGlyphs">${esc}</text>`}
   return s+'</svg>';
 }
+function thumbSVG(name,pb){
+  const def=pb.blocks[name];if(!def)return null;
+  return renderItems(itemsFrom({...def,ents:polyAssemble(def.ents)},pb));
+}
+
+// shapes drawn straight in the drawing (no block): take whatever sits in the legend cell
+const GEOMT={LINE:1,LWPOLYLINE:1,POLYLINE:1,ARC:1,CIRCLE:1,ELLIPSE:1,SOLID:1,INSERT:1,HATCH:1,'3DFACE':1,TRACE:1,DONUT:1};
+function geomSVG(pb,cell,modelEnts){
+  if(!cell)return null;
+  const model=pb.blocks['*MODEL'];if(!model)return null;
+  const ents=modelEnts||polyAssemble(model.ents);
+  const w=Math.max(cell.x1-cell.x0,1e-9),h=Math.max(cell.y1-cell.y0,1e-9);
+  const mx=Math.max(w*0.1,h*0.3),my=h*0.25;
+  const pick=ents.filter(e=>{
+    if(!e.codes||!GEOMT[e.type])return false;
+    const x=gn(e.codes,10,NaN),y=gn(e.codes,20,NaN);
+    if(!isFinite(x)||!isFinite(y))return false;
+    return x>=cell.x0-mx&&x<=cell.x1+mx&&y>=cell.y0-my&&y<=cell.y1+my;
+  });
+  if(!pick.length)return null;
+  const diagMax=Math.hypot(w,h)*1.7;
+  const boxed=it=>{
+    if(it.text)return null;
+    let a0=1e300,b0=1e300,a1=-1e300,b1=-1e300;
+    for(const p of it.pts){a0=Math.min(a0,p[0]);a1=Math.max(a1,p[0]);b0=Math.min(b0,p[1]);b1=Math.max(b1,p[1])}
+    if(!isFinite(a0)||!isFinite(b0))return null;
+    return {a0,a1,b0,b1,iw:a1-a0,ih:b1-b0};
+  };
+  const keep=(it,b,slack)=>{
+    const tx=w*slack,ty=h*slack;
+    if(b.a0<cell.x0-tx||b.a1>cell.x1+tx||b.b0<cell.y0-ty||b.b1>cell.y1+ty)return false;
+    if(Math.hypot(b.iw,b.ih)>diagMax)return false;
+    // drop the legend table's own rules: lines spanning almost the whole cell in one axis
+    if(b.iw>w*0.92&&b.ih<h*0.02)return false;
+    if(b.ih>h*0.92&&b.iw<w*0.02)return false;
+    return true;
+  };
+  const raw=itemsFrom({ents:pick,base:[0,0]},pb);
+  const fit=(tx,ty,diagK)=>{
+    const out=[];
+    for(const it of raw){
+      const b=boxed(it);if(!b)continue;
+      if(b.a0<cell.x0-tx||b.a1>cell.x1+tx||b.b0<cell.y0-ty||b.b1>cell.y1+ty)continue;
+      if(Math.hypot(b.iw,b.ih)>diagMax*diagK)continue;
+      // drop the legend table's own rules: lines spanning almost the whole cell in one axis
+      if(b.iw>w*0.92&&b.ih<h*0.02)continue;
+      if(b.ih>h*0.92&&b.iw<w*0.02)continue;
+      // the centre must sit in the cell, so a neighbour row's symbol never leaks in
+      const cx=(b.a0+b.a1)/2,cy=(b.b0+b.b1)/2;
+      if(cx<cell.x0||cx>cell.x1||cy<cell.y0-h*0.2||cy>cell.y1+h*0.2)continue;
+      out.push(it);
+    }
+    return out;
+  };
+  let items=fit(w*0.08,h*0.35,1);
+  if(!items.length)items=fit(w*0.3,h*1.1,1.3);
+  if(!items.length)return null;
+  return renderItems(items);
+}
+
+function textSVG(s){
+  const t=String(s==null?'':s).trim().replace(/\s+/g,' ');
+  if(!t||t.length>12)return null;
+  const fs=20,w=Math.max(10,t.length*fs*0.62);
+  const f=n=>Math.round(n*100)/100;
+  const xesc=t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${f(w+6)} 34" width="40" height="40" preserveAspectRatio="xMidYMid meet"><text x="3" y="25" font-size="20" fill="#251f21" font-family="sans-serif" textLength="${f(w)}" lengthAdjust="spacingAndGlyphs">${xesc}</text></svg>`;
+}
+
+function placeholderSVG(){
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="40" height="40" preserveAspectRatio="xMidYMid meet"><path d="M8.5 8.5L31.5 8.5L31.5 31.5L8.5 31.5Z" fill="none" stroke="#c9d2dd" stroke-width="1" vector-effect="non-scaling-stroke" stroke-dasharray="3 2.5" stroke-linejoin="round"/><path d="M15 20L25 20" fill="none" stroke="#b9c3d0" stroke-width="1.4" vector-effect="non-scaling-stroke"/></svg>`;
+}
+
+// one svg per row, never null: block -> legend cell geometry -> text glyph -> neutral marker
+function buildShapes(text,rows){
+  const pb=parseBlocks(text);
+  const model=pb.blocks['*MODEL'];
+  let modelEnts=null;
+  try{ modelEnts=model?polyAssemble(model.ents):[] }catch(e){ modelEnts=[] }
+  const out=[];
+  for(const r of rows||[]){
+    let s=null;
+    if(r&&r.kind==='block'&&r.code){try{s=thumbSVG(r.code,pb)}catch(e){s=null}}
+    if(!s&&r&&r.cell){try{s=geomSVG(pb,r.cell,modelEnts)}catch(e){s=null}}
+    out.push(s||placeholderSVG());
+  }
+  return out;
+}
+
 function buildThumbs(text,names){
   const pb=parseBlocks(text);const o={};
   for(const n of names){try{o[n]=thumbSVG(n,pb)}catch(e){o[n]=null}}
@@ -970,7 +1088,7 @@ const lenNote = (r) => {
     return 'بالمتر: ' + (r.lenHow === 'layer' ? 'مجموع الخطوط على الطبقة' : r.lenHow === 'outline' ? 'طول البلوك × عدد النسخ' : 'خطوط البلوك × عدد النسخ');
 };
 
-const state = { rows: [], textRows: [], thumbs: {}, packed: {}, incl: {}, name: '', total: 0, acc: 0, main: 0, lenTotal: 0, pdf: null, xls: null, res: null };
+const state = { rows: [], textRows: [], thumbs: {}, shapes: [], packed: {}, incl: {}, name: '', total: 0, acc: 0, main: 0, lenTotal: 0, pdf: null, xls: null, res: null };
 
 function setStatus(t) { $('#status').textContent = t || ''; }
 
@@ -1008,7 +1126,7 @@ function render() {
         const chk = r.frame ? '<label class="chk"><input type="checkbox" data-code="' + hesc(r.code) + '"' + (state.incl[r.code] ? ' checked' : '') + '> احسبهم في الإجمالي</label>' : '';
         return '<tr class="' + (r.frame ? 'flag' : '') + '"><td class="code">' + hesc(r.code) + '</td>'
             + '<td><div>' + (hesc(r.desc) || '&mdash;') + '</div>' + (n ? '<div class="note">' + hesc(n) + '</div>' : '') + chk + '</td>'
-            + '<td class="shape">' + (state.thumbs[r.code] || '&mdash;') + '</td>'
+            + '<td class="shape">' + (state.shapes[i] || '&mdash;') + '</td>'
             + '<td class="num' + (off ? ' off' : '') + '">' + count + '</td></tr>';
     }).join('') + '<tr class="tot"><td colspan="3">Total</td><td class="num">' + state.total + '</td></tr>';
     tb.querySelectorAll('input[type=checkbox]').forEach(cb => {
@@ -1022,7 +1140,7 @@ function render() {
     const t2 = $('#tbody2');
     if (state.textRows.length) {
         $('#textwrap').style.display = '';
-        t2.innerHTML = state.textRows.map(r => '<tr><td class="code">' + hesc(r.code) + '</td><td>' + hesc(r.desc) + '</td><td class="shape">&mdash;</td><td class="num">' + (r.count == null ? '&mdash;' : r.count) + '</td></tr>').join('');
+        t2.innerHTML = state.textRows.map((r, j) => '<tr><td class="code">' + hesc(r.code) + '</td><td>' + hesc(r.desc) + '</td><td class="shape">' + (state.shapes[state.rows.length + j] || '&mdash;') + '</td><td class="num">' + (r.count == null ? '&mdash;' : r.count) + '</td></tr>').join('');
     } else { $('#textwrap').style.display = 'none'; }
     const bits = [];
     if (state.lenTotal) bits.push('إجمالي الأطوال ' + (Math.round(state.lenTotal * 100) / 100) + ' m');
@@ -1032,11 +1150,11 @@ function render() {
 }
 
 function exportRows() {
-    return state.rows.map(r => ({
+    return state.rows.map((r, i) => ({
         code: r.code, desc: r.desc,
         count: r.isLen ? fmtLen(r) : (r.dup || r.count == null ? '-' : r.count),
-        svg: state.thumbs[r.code] || null,
-    })).concat(state.textRows.map(r => ({ code: r.code, desc: r.desc, count: r.count == null ? '-' : r.count, svg: null })));
+        svg: state.shapes[i] || null,
+    })).concat(state.textRows.map((r, j) => ({ code: r.code, desc: r.desc, count: r.count == null ? '-' : r.count, svg: state.shapes[state.rows.length + j] || null })));
 }
 
 function saveX() {
@@ -1054,7 +1172,7 @@ function refresh() {
 }
 
 function onFile(file) {
-    state.name = file.name; state.incl = {}; state.thumbs = {}; state.packed = {}; state.pdf = null; state.xls = null;
+    state.name = file.name; state.incl = {}; state.thumbs = {}; state.shapes = []; state.packed = {}; state.pdf = null; state.xls = null;
     setStatus('بقرا ' + file.name);
     const rd = new FileReader();
     rd.onerror = () => setStatus('مقدرتش أقرا الملف.');
@@ -1076,6 +1194,7 @@ function onFile(file) {
             state.textRows = a.rows.filter(r => r.kind === 'text');
             const names = a.rows.filter(r => r.kind === 'block').map(r => r.code);
             try { state.thumbs = buildThumbs(text, names); } catch (e) { state.thumbs = {}; }
+            try { state.shapes = buildShapes(text, state.rows.concat(state.textRows)); } catch (e) { state.shapes = []; }
             try { state.packed = packShapes(text, names); } catch (e) { state.packed = {}; }
             compute(); render();
             setStatus('الملف جاهز. اضغط نزّل إكسيل أو نزّل PDF.');
