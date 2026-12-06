@@ -3,72 +3,233 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>حاسب كميات الرسومات</title>
+<title></title>
 <style>
-:root{--ink:#16181d;--mut:#6b7280;--line:#e5e7eb;--bg:#fff;--soft:#f6f7f9;--acc:#0b7285}
+:root{
+  --ink:#111827;--ink2:#374151;--mut:#6b7280;--faint:#9aa1ab;
+  --line:#e4e7ec;--line2:#eef0f3;
+  --bg:#eef1f5;--card:#ffffff;--soft:#f7f8fa;--soft2:#f2f4f7;
+  --brand:#0f2b46;--brand2:#17466f;--accent:#0b7285;
+  --ok:#0f766e;--warn:#8a5a00;
+}
 *{box-sizing:border-box}
-body{margin:0 auto;padding:18px 14px 40px;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Arial,sans-serif;color:var(--ink);background:var(--bg);max-width:900px}
-h1{font-size:19px;margin:0 0 4px}
-p.lead{margin:0 0 16px;color:var(--mut);font-size:13.5px}
-h2{font-size:14px;margin:22px 0 8px;color:var(--mut);font-weight:600}
-.pick{display:inline-block;border:1px solid var(--line);background:var(--soft);border-radius:10px;padding:11px 16px;cursor:pointer;font-weight:600}
+html,body{height:100%}
+body{
+  margin:0;padding:28px 18px 48px;background:var(--bg);
+  font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;
+  color:var(--ink);-webkit-text-size-adjust:100%;
+}
+.page{max-width:980px;margin:0 auto}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;
+  box-shadow:0 1px 2px rgba(16,24,40,.05),0 18px 40px -20px rgba(16,24,40,.28);
+}
+/* header band */
+.band{
+  display:flex;align-items:flex-start;gap:16px;justify-content:space-between;
+  padding:26px 26px 22px;background:linear-gradient(180deg,#0f2b46,#123a5c);color:#fff;
+}
+.band .eyebrow{margin:0 0 6px;font-size:12px;letter-spacing:.08em;color:#a9c4dc}
+.band h1{margin:0 0 8px;font-size:24px;line-height:1.3;font-weight:700;letter-spacing:-.01em;unicode-bidi:isolate;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,Helvetica,Arial,sans-serif}
+.band .sub{margin:0;font-size:13.5px;line-height:1.6;color:#cfe0ee;max-width:62ch}
+.lockup{display:flex;align-items:center;justify-content:flex-start;gap:10px;flex:0 0 auto;width:auto}
+.mark{display:block;flex:0 0 auto;filter:drop-shadow(0 2px 6px rgba(0,0,0,.22))}
+.titles{flex:1 1 auto;min-width:0}
+.byline{margin:0;font-size:10.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#a7c6dd;unicode-bidi:isolate;white-space:nowrap}
+.chip{
+  flex:0 0 auto;border:1px solid rgba(255,255,255,.28);border-radius:999px;
+  padding:6px 12px;font-size:12px;font-weight:600;color:#e8f1f8;letter-spacing:.06em;
+}
+/* body */
+.body{padding:22px 26px 26px}
+.step+.step{margin-top:22px;padding-top:20px;border-top:1px solid var(--line2)}
+.step-head{display:flex;align-items:center;gap:9px;margin:0 0 12px}
+.step-head .n{
+  width:22px;height:22px;border-radius:7px;background:var(--soft2);border:1px solid var(--line);
+  color:var(--ink2);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;
+}
+.step-head h2{margin:0;font-size:14px;font-weight:700;color:var(--ink2)}
+.pick{
+  display:inline-flex;align-items:center;gap:8px;border:1px dashed #c3ccd8;background:var(--soft);
+  border-radius:12px;padding:12px 18px;cursor:pointer;font-weight:600;font-size:14px;color:var(--ink);
+  transition:border-color .15s,background .15s;
+}
+.pick:hover{border-color:#9fb0c4;background:#f2f5f9}
 .pick input{display:none}
-.file{margin-top:8px;font-size:13px;color:var(--mut);word-break:break-all;direction:ltr;text-align:right}
-#status{min-height:18px;font-size:13px;color:var(--acc);margin-top:8px}
-.facts{font-size:13px;color:var(--mut);margin:8px 0 0}
-.wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
-table{border-collapse:collapse;width:100%;font-size:13px;direction:ltr}
-th{background:var(--soft);text-align:left;font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
-td{padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
-td.code{font-weight:600;white-space:nowrap}
-td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-td.num.off{color:#b0b4bb}
-td.shape{text-align:center;width:56px}
+.file{margin-top:9px;font-size:12.5px;color:var(--mut);direction:ltr;text-align:right;word-break:break-all}
+.status{min-height:18px;margin-top:8px;font-size:13px;color:var(--ok);font-weight:500}
+/* empty state */
+.empty{
+  margin-top:18px;border:1px solid var(--line);border-radius:14px;background:var(--soft);
+  padding:20px 20px 18px;
+}
+.empty h3{margin:0 0 10px;font-size:13.5px;font-weight:700;color:var(--ink2)}
+.empty ul{margin:0;padding:0 18px 0 0;color:var(--mut);font-size:13px;line-height:1.9}
+.empty li::marker{color:#9fb0c4}
+/* tables */
+.wrap{
+  border:1px solid var(--line);border-radius:14px;overflow:visible;background:#fff;
+}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:13px;direction:ltr;table-layout:fixed}
+thead th:nth-child(1){width:17%}
+thead th:nth-child(2){width:auto}
+thead th:nth-child(3){width:64px}
+thead th:nth-child(4){width:78px}
+thead th{
+  position:sticky;top:0;z-index:1;background:#e8eef6;text-align:left;font-weight:700;color:#123c69;
+  padding:10px 12px;border-bottom:2px solid #c3d0e0;border-right:1px solid #d5dfeb;
+  white-space:nowrap;font-size:12px;letter-spacing:.03em;
+}
+thead th:last-child{border-right:none}
+thead th:nth-child(4){text-align:right}
+thead th:nth-child(3){text-align:center}
+td{padding:9px 12px;border-bottom:1px solid var(--line2);border-right:1px solid #eef1f5;vertical-align:top;color:var(--ink)}
+td:last-child{border-right:none}
+tbody tr:nth-child(even) td{background:#fbfcfd}
+tbody tr:hover td{background:#f6f9fc}
+td.code{font-weight:700;white-space:normal;word-break:normal;overflow-wrap:break-word;color:#0f2b46;line-height:1.35}
+td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}
+td.num.off{color:#b3b9c2;font-weight:500}
+td.shape{text-align:center;width:58px}
 td.shape svg{width:34px;height:34px;display:inline-block}
-.note{color:var(--mut);font-size:12px;margin-top:2px}
-.chk{display:inline-block;margin-top:4px;font-size:12px;color:var(--mut)}
-tr.flag td{background:#fffdf3}
-tr.tot td{font-weight:700;border-top:2px solid #cbd5e1}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
-button{border:1px solid var(--line);background:var(--soft);border-radius:10px;padding:11px 16px;font-size:14px;font-weight:600;cursor:pointer;color:var(--ink);font-family:inherit}
-button.primary{background:#111827;color:#fff;border-color:#111827}
-footer{margin-top:26px;font-size:12px;color:var(--mut)}
+.note{color:var(--mut);font-size:11.5px;margin-top:3px;line-height:1.5}
+.chk{display:inline-flex;align-items:center;gap:6px;margin-top:5px;font-size:11.5px;color:var(--mut)}
+.chk input{margin:0}
+tr.flag td{background:#fffdf2}
+tr.tot td{
+  font-weight:800;border-top:2px solid #cfd6df;background:#fff;color:var(--ink);font-size:13.5px;
+}
+.facts{margin:10px 2px 0;font-size:12.5px;color:var(--mut)}
+/* actions */
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+button{
+  font-family:inherit;font-size:14px;font-weight:700;border-radius:11px;padding:12px 20px;cursor:pointer;
+  border:1px solid var(--line);background:#fff;color:var(--ink);
+  transition:transform .05s,box-shadow .15s,background .15s,border-color .15s;
+}
+button:hover{background:var(--soft)}
+button:active{transform:translateY(1px)}
+button.primary{
+  background:linear-gradient(180deg,var(--brand2),var(--brand));color:#fff;border-color:#0d2942;
+  box-shadow:0 1px 2px rgba(16,24,40,.12),0 6px 14px -8px rgba(15,43,70,.6);
+}
+button.primary:hover{background:linear-gradient(180deg,#1a5080,#123a5c)}
+button.ghost{color:var(--ink2);border-color:var(--line);background:#fff}
+/* footer */
+.foot{
+  border-top:1px solid var(--line2);background:var(--soft);padding:14px 26px;color:var(--mut);font-size:12px;line-height:1.7;
+}
+@media (max-width:620px){
+  body{padding:12px 10px 28px}
+  .card{border-radius:14px}
+  .band{padding:16px 14px 16px;flex-direction:column;align-items:stretch;gap:12px}
+  .lockup{order:-1;align-self:flex-start}
+  .band h1{font-size:19px}
+  .band .sub{font-size:12.5px}
+  .chip{align-self:flex-start}
+  .body{padding:16px 14px 18px}
+  .wrap{border-radius:12px;overflow-x:auto}
+  table{font-size:12px}
+  thead th:nth-child(1){width:23%}
+  thead th:nth-child(3){width:42px}
+  thead th:nth-child(4){width:42px}
+  td.code{font-size:11.5px}
+  thead th{font-size:11px;letter-spacing:0;padding:9px 4px}
+  thead th:nth-child(1){padding-right:7px}
+  td.num{font-size:11.5px}
+  td.code{white-space:normal;word-break:break-word}
+  td.shape svg{width:26px;height:26px}
+  td,thead th{padding:8px 6px}
+  .actions{flex-direction:column}
+  .actions button{width:100%}
+  .foot{padding:12px 14px}
+}
 </style>
 </head>
 <body>
-<h1>حاسب كميات الرسومات</h1>
-<p class="lead">ارفع ملف الرسم DXF، وهتطلعلك الجدول بالرمز والوصف زي ما هو في الليجند والعدد. الحساب كله بيتم على الجهاز، والملف مش بيتبعت لأي مكان.</p>
+<!-- ===== PAGE WORDING: the only place the title text lives ===== -->
+<script id="page-copy">
+window.PAGE_COPY = {
+  heading:  'Quantity Survey.Elec',
+  subtitle: 'حصر كميات الأعمال الكهربائية من ملفات DXF',
+  byline:   'Designed by Eng. Gamal Salem',
+  tabTitle: 'Quantity Survey.Elec — حصر كميات الأعمال الكهربائية'
+};
+</script>
+<div class="page">
+  <div class="card">
 
-<h2>١. اختار الملف</h2>
-<label class="pick">اختار ملف DXF<input id="file" type="file" accept=".dxf,.DXF"></label>
-<div class="file" id="fileinfo"></div>
-<div id="status"></div>
+    <header class="band">
+      <div class="lockup">
+        <svg class="mark" width="40" height="40" viewBox="0 0 40 40" role="img" aria-label="Eng. Gamal Salem">
+          <rect x="0.5" y="0.5" width="39" height="39" rx="11" fill="#123c69"/>
+          <rect x="0.5" y="0.5" width="39" height="39" rx="11" fill="none" stroke="#ffffff" stroke-opacity=".22"/>
+          <text x="20" y="20.6" text-anchor="middle" dominant-baseline="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="16.5" font-weight="700" letter-spacing=".8" fill="#ffffff">GS</text>
+        </svg>
+        <p class="byline" id="page-byline"></p>
+      </div>
+      <div class="titles">
+        <h1 id="page-title"></h1>
+        <p class="sub" id="page-sub"></p>
+      </div>
+      <span class="chip">DXF</span>
+    </header>
 
-<div id="nores" style="display:none">
-<h2>مفيش ليجند</h2>
-<p class="lead">مفيش كلمتين SYMBOL و DESCRIPTION في الملف، فمقدرتش أربط الرموز بالوصف. دي أسماء البلوكات الخام وعددها.</p>
-<div class="wrap"><table><thead><tr><th>Block</th><th>Layer</th><th>Count</th></tr></thead><tbody id="blocks"></tbody></table></div>
+    <div class="body">
+
+      <section class="step">
+        <div class="step-head"><span class="n">١</span><h2>اختار الملف</h2></div>
+        <label class="pick">اختار ملف DXF<input id="file" type="file" accept=".dxf,.DXF"></label>
+        <div class="file" id="fileinfo"></div>
+        <div id="status" class="status"></div>
+      </section>
+
+      <div id="empty" class="empty">
+        <h3>لسه مفيش ملف</h3>
+        <ul>
+          <li>اختار الرسم من الزرار اللي فوق، والملف بيتقري على الجهاز نفسه.</li>
+          <li>الجدول بيطلع بترتيب الليجند: رمز، وصف، شكل، عدد، ومجموع في الآخر.</li>
+          <li>تنزّل نفس الجدول إكسيل أو PDF، أو تنسخه وتحطه في شغلك.</li>
+        </ul>
+      </div>
+
+      <div id="nores" style="display:none">
+        <section class="step">
+          <div class="step-head"><span class="n">!</span><h2>مفيش ليجند</h2></div>
+          <p class="sub" style="color:var(--mut);margin:0 0 10px">مفيش كلمتين SYMBOL و DESCRIPTION في الملف، فمقدرتش أربط الرموز بالوصف. دي أسماء البلوكات الخام وعددها.</p>
+          <div class="wrap"><table><thead><tr><th>Block</th><th>Layer</th><th>Count</th></tr></thead><tbody id="blocks"></tbody></table></div>
+        </section>
+      </div>
+
+      <div id="result" style="display:none">
+        <section class="step">
+          <div class="step-head"><span class="n">٢</span><h2>الجدول</h2></div>
+          <div class="wrap"><table><thead><tr><th>Code</th><th>Description</th><th>Shape</th><th>Count</th></tr></thead><tbody id="tbody"></tbody></table></div>
+          <p class="facts" id="facts"></p>
+        </section>
+
+        <div id="textwrap" style="display:none">
+          <section class="step">
+            <div class="step-head"><span class="n">٣</span><h2>رموز مكتوبة كنص</h2></div>
+            <div class="wrap"><table><thead><tr><th>Code</th><th>Description</th><th>Shape</th><th>Count</th></tr></thead><tbody id="tbody2"></tbody></table></div>
+          </section>
+        </div>
+
+        <section class="step">
+          <div class="step-head"><span class="n">٤</span><h2>خد النتيجة</h2></div>
+          <div class="actions">
+            <button id="dlx" class="primary">نزّل إكسيل</button>
+            <button id="dlp" class="primary">نزّل PDF</button>
+            <button id="copy" class="ghost">انسخ الجدول</button>
+          </div>
+        </section>
+      </div>
+
+    </div>
+
+    <footer class="foot">الأرقام من قراية قسم ENTITIES بس. نسخ الرموز اللي جوه جدول الليجند مش محسوبة. الرسم مبيتبعتش لأي مكان.</footer>
+  </div>
 </div>
-
-<div id="result" style="display:none">
-<h2>٢. الجدول</h2>
-<div class="wrap"><table><thead><tr><th>Code</th><th>Description</th><th>Shape</th><th>Count</th></tr></thead><tbody id="tbody"></tbody></table></div>
-<p class="facts" id="facts"></p>
-
-<div id="textwrap" style="display:none">
-<h2>رموز مكتوبة كنص</h2>
-<div class="wrap"><table><thead><tr><th>Code</th><th>Description</th><th>Shape</th><th>Count</th></tr></thead><tbody id="tbody2"></tbody></table></div>
-</div>
-
-<h2>٣. خد النتيجة</h2>
-<div class="actions">
-<button id="dlx" class="primary">نزّل إكسيل</button>
-<button id="dlp" class="primary">نزّل PDF</button>
-<button id="copy">انسخ الجدول</button>
-</div>
-</div>
-
-<footer>الأرقام من قراية قسم ENTITIES بس. نسخ الرموز اللي جوه جدول الليجند مش محسوبة. الرسم مبيتبعتش لأي مكان.</footer>
 
 <script>
 function parseDXF(text){
@@ -888,7 +1049,7 @@ function refresh() {
     try { state.pdf = buildPdf({ rows: data, title: base }); } catch (e) { state.pdf = null; }
     buildXlsx({ rows: data, title: base }).then(b => {
         state.xls = b;
-        if (state.pendingX) { state.pendingX = false; saveX(); } else { setStatus('الملف جاهز: ' + base); }
+        if (state.pendingX) { state.pendingX = false; saveX(); } else { setStatus('الملف جاهز. اضغط نزّل إكسيل أو نزّل PDF.'); }
     }).catch(e => { state.xls = null; state.pendingX = false; setStatus('حصلت مشكلة في تجهيز الإكسيل: ' + e); });
 }
 
@@ -953,6 +1114,23 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 });
 
+</script>
+<script>
+/* view-only glue: title, first state */
+(function(){
+  var c=window.PAGE_COPY||{};
+  var h=document.getElementById('page-title'), sub=document.getElementById('page-sub');
+  if(h) h.textContent=c.heading||'';
+  if(sub) sub.textContent=c.subtitle||'';
+  var by=document.getElementById('page-byline');
+  if(by) by.textContent=c.byline||'';
+  if(c.tabTitle) document.title=c.tabTitle;
+  var empty=document.getElementById('empty'), res=document.getElementById('result');
+  if(!empty||!res) return;
+  var sync=function(){ empty.style.display=(res.style.display==='none')?'':'none'; };
+  sync();
+  new MutationObserver(sync).observe(res,{attributes:true,attributeFilter:['style']});
+})();
 </script>
 </body>
 </html>
