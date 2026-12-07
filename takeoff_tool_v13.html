@@ -1,0 +1,2339 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title></title>
+<style>
+:root{
+  --ink:#111827;--ink2:#374151;--mut:#6b7280;--faint:#9aa1ab;
+  --line:#e4e7ec;--line2:#eef0f3;
+  --bg:#eef1f5;--card:#ffffff;--soft:#f7f8fa;--soft2:#f2f4f7;
+  --brand:#0f2b46;--brand2:#17466f;--accent:#0b7285;
+  --ok:#0f766e;--warn:#8a5a00;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;padding:28px 18px 48px;background:var(--bg);
+  font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;
+  color:var(--ink);-webkit-text-size-adjust:100%;
+}
+.page{max-width:980px;margin:0 auto}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;
+  box-shadow:0 1px 2px rgba(16,24,40,.05),0 18px 40px -20px rgba(16,24,40,.28);
+}
+/* header band */
+.band{
+  display:flex;align-items:flex-start;gap:16px;justify-content:space-between;
+  padding:26px 26px 22px;background:linear-gradient(180deg,#0f2b46,#123a5c);color:#fff;
+}
+.band .eyebrow{margin:0 0 6px;font-size:12px;letter-spacing:.08em;color:#a9c4dc}
+.band h1{margin:0 0 8px;font-size:24px;line-height:1.3;font-weight:700;letter-spacing:-.01em;unicode-bidi:isolate;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,Helvetica,Arial,sans-serif}
+.band .sub{margin:0;font-size:13.5px;line-height:1.6;color:#cfe0ee;max-width:62ch}
+.lockup{display:flex;align-items:center;justify-content:flex-start;gap:10px;flex:0 0 auto;width:auto}
+.mark{display:block;flex:0 0 auto;filter:drop-shadow(0 2px 6px rgba(0,0,0,.22))}
+.titles{flex:1 1 auto;min-width:0}
+.byline{margin:0;font-size:10.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#a7c6dd;unicode-bidi:isolate;white-space:nowrap}
+.chip{
+  flex:0 0 auto;border:1px solid rgba(255,255,255,.28);border-radius:999px;
+  padding:6px 12px;font-size:12px;font-weight:600;color:#e8f1f8;letter-spacing:.06em;
+}
+/* body */
+.body{padding:22px 26px 26px}
+.step+.step{margin-top:22px;padding-top:20px;border-top:1px solid var(--line2)}
+.step-head{display:flex;align-items:center;gap:9px;margin:0 0 12px}
+.step-head .n{
+  width:22px;height:22px;border-radius:7px;background:var(--soft2);border:1px solid var(--line);
+  color:var(--ink2);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;
+}
+.step-head h2{margin:0;font-size:14px;font-weight:700;color:var(--ink2)}
+.pick{
+  display:inline-flex;align-items:center;gap:8px;border:1px dashed #c3ccd8;background:var(--soft);
+  border-radius:12px;padding:12px 18px;cursor:pointer;font-weight:600;font-size:14px;color:var(--ink);
+  transition:border-color .15s,background .15s;
+}
+.pick:hover{border-color:#9fb0c4;background:#f2f5f9}
+.pick input{display:none}
+.file{margin-top:9px;font-size:12.5px;color:var(--mut);direction:ltr;text-align:right;word-break:break-all}
+.status{min-height:18px;margin-top:8px;font-size:13px;color:var(--ok);font-weight:500}
+/* empty state */
+.empty{
+  margin-top:18px;border:1px solid var(--line);border-radius:14px;background:var(--soft);
+  padding:20px 20px 18px;
+}
+.empty h3{margin:0 0 10px;font-size:13.5px;font-weight:700;color:var(--ink2)}
+.empty ul{margin:0;padding:0 18px 0 0;color:var(--mut);font-size:13px;line-height:1.9}
+.empty li::marker{color:#9fb0c4}
+/* tables */
+.wrap{
+  border:1px solid var(--line);border-radius:14px;overflow:visible;background:#fff;
+}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:13px;direction:ltr;table-layout:fixed}
+thead th:nth-child(1){width:17%}
+thead th:nth-child(2){width:auto}
+thead th:nth-child(3){width:64px}
+thead th:nth-child(4){width:78px}
+thead th{
+  position:sticky;top:0;z-index:1;background:#e8eef6;text-align:left;font-weight:700;color:#123c69;
+  padding:10px 12px;border-bottom:2px solid #c3d0e0;border-right:1px solid #d5dfeb;
+  white-space:nowrap;font-size:12px;letter-spacing:.03em;
+}
+thead th:last-child{border-right:none}
+thead th:nth-child(4){text-align:right}
+thead th:nth-child(3){text-align:center}
+td{padding:9px 12px;border-bottom:1px solid var(--line2);border-right:1px solid #eef1f5;vertical-align:top;color:var(--ink)}
+td:last-child{border-right:none}
+tbody tr:nth-child(even) td{background:#fbfcfd}
+tbody tr:hover td{background:#f6f9fc}
+td.code{font-weight:700;white-space:normal;word-break:normal;overflow-wrap:break-word;color:#0f2b46;line-height:1.35}
+td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}
+td.num.off{color:#b3b9c2;font-weight:500}
+td.shape{text-align:center;width:58px}
+td.shape svg{width:34px;height:34px;display:inline-block}
+.note{color:var(--mut);font-size:11.5px;margin-top:3px;line-height:1.5}
+.chk{display:inline-flex;align-items:center;gap:6px;margin-top:5px;font-size:11.5px;color:var(--mut)}
+.chk input{margin:0}
+tr.flag td{background:#fffdf2}
+tr.tot td{
+  font-weight:800;border-top:2px solid #cfd6df;background:#fff;color:var(--ink);font-size:13.5px;
+}
+.facts{margin:10px 2px 0;font-size:12.5px;color:var(--mut)}
+/* actions */
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+button{
+  font-family:inherit;font-size:14px;font-weight:700;border-radius:11px;padding:12px 20px;cursor:pointer;
+  border:1px solid var(--line);background:#fff;color:var(--ink);
+  transition:transform .05s,box-shadow .15s,background .15s,border-color .15s;
+}
+button:hover{background:var(--soft)}
+button:active{transform:translateY(1px)}
+button.primary{
+  background:linear-gradient(180deg,var(--brand2),var(--brand));color:#fff;border-color:#0d2942;
+  box-shadow:0 1px 2px rgba(16,24,40,.12),0 6px 14px -8px rgba(15,43,70,.6);
+}
+button.primary:hover{background:linear-gradient(180deg,#1a5080,#123a5c)}
+button.ghost{color:var(--ink2);border-color:var(--line);background:#fff}
+/* footer */
+.foot{
+  border-top:1px solid var(--line2);background:var(--soft);padding:14px 26px;color:var(--mut);font-size:12px;line-height:1.7;
+}
+@media (max-width:620px){
+  body{padding:12px 10px 28px}
+  .card{border-radius:14px}
+  .band{padding:16px 14px 16px;flex-direction:column;align-items:stretch;gap:12px}
+  .lockup{order:-1;align-self:flex-start}
+  .band h1{font-size:19px}
+  .band .sub{font-size:12.5px}
+  .chip{align-self:flex-start}
+  .body{padding:16px 14px 18px}
+  .wrap{border-radius:12px;overflow-x:auto}
+  table{font-size:12px}
+  thead th:nth-child(1){width:23%}
+  thead th:nth-child(3){width:42px}
+  thead th:nth-child(4){width:64px}
+  td.code{font-size:11.5px}
+  thead th{font-size:11px;letter-spacing:0;padding:9px 4px}
+  thead th:nth-child(1){padding-right:7px}
+  td.num{font-size:11.5px}
+  td.code{white-space:normal;word-break:break-word}
+  td.shape svg{width:26px;height:26px}
+  td,thead th{padding:8px 6px}
+  .actions{flex-direction:column}
+  .actions button{width:100%}
+  .foot{padding:12px 14px}
+}
+
+table.lentbl thead th:nth-child(1){width:30%}
+table.lentbl thead th:nth-child(2){width:112px}
+table.lentbl thead th:nth-child(3){width:auto;text-align:left}
+table.lentbl thead th:nth-child(4){width:92px;text-align:right}
+td.clr{white-space:nowrap}
+td.clr .sw{display:inline-block;width:14px;height:14px;border-radius:4px;border:1px solid rgba(0,0,0,.25);vertical-align:-3px;margin-right:6px}
+td.clr .hx{font-size:11.5px;color:var(--mut);font-variant-numeric:tabular-nums}
+tr.wirerow td{background:#f3faf7}
+@media (max-width:620px){
+  table.lentbl thead th:nth-child(1){width:26%}
+  table.lentbl thead th:nth-child(2){width:78px}
+  table.lentbl thead th:nth-child(4){width:64px}
+  td.clr .hx{display:none}
+  td.clr .sw{margin-right:0}
+}
+
+.cd{border:1px solid var(--line);border-radius:14px;background:#fff;padding:14px 16px;margin-bottom:12px}
+.cd .lab{font-size:12px;color:var(--mut);margin:0 0 4px;direction:ltr;text-align:left}
+.cd .lab b{color:var(--ink)}
+.cd .big{font-size:30px;font-weight:800;color:#0f2b46;direction:ltr;text-align:left;line-height:1.2;margin:6px 0 2px;font-variant-numeric:tabular-nums}
+.cd .big small{font-size:15px;font-weight:700;color:var(--mut);margin-left:6px}
+.cd .row{display:flex;align-items:center;gap:8px;margin:2px 0;direction:ltr;text-align:left;font-size:13px}
+.cd .sw{display:inline-block;width:16px;height:16px;border-radius:5px;border:1px solid rgba(0,0,0,.25);flex:0 0 auto}
+.cd .warn{margin:8px 0 0;padding:8px 10px;border-radius:10px;background:#fff7e6;border:1px solid #f1d9a0;color:#7a4a00;font-size:12.5px;line-height:1.6}
+.cd .ok{margin:8px 0 0;padding:8px 10px;border-radius:10px;background:#eefaf4;border:1px solid #bfe6d1;color:#0f5a3f;font-size:12.5px;line-height:1.6}
+.cd table.mini{width:100%;font-size:12.5px;margin-top:8px;table-layout:auto;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.cd table.mini td,.cd table.mini th{padding:6px 8px;border-bottom:1px solid var(--line2);text-align:left}
+.cd table.mini td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+@media (max-width:620px){.cd{padding:12px 12px}.cd .big{font-size:26px}.cd table.mini{font-size:11.5px}}
+table.mini.cmp{table-layout:fixed}
+table.mini.cmp th:nth-child(1){width:92px}
+table.mini.cmp th:nth-child(3){width:72px}
+table.mini.cmp td{overflow-wrap:anywhere}
+@media (max-width:620px){table.mini.cmp th:nth-child(1){width:90px}table.mini.cmp th:nth-child(3){width:58px}}
+
+#layerfilter{width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:13px;margin:8px 0;background:#fff;color:var(--ink)}
+.ltscroll{max-height:360px;overflow:auto;border:1px solid var(--line);border-radius:10px}
+.ltrow{display:flex;align-items:center;gap:8px;padding:7px 10px;border-bottom:1px solid var(--line2);direction:ltr;text-align:left;font-size:12.5px;cursor:pointer}
+.ltrow:last-child{border-bottom:0}
+.ltrow input{width:16px;height:16px;flex:0 0 auto;accent-color:#0f2b46}
+.ltrow .ltname{flex:1 1 auto;overflow-wrap:anywhere;min-width:0}
+.ltrow .ltn{flex:0 0 auto;color:var(--mut);font-variant-numeric:tabular-nums;width:56px;text-align:right}
+.ltrow .ltm{flex:0 0 auto;font-weight:700;font-variant-numeric:tabular-nums;width:74px;text-align:right}
+.ltrow.on{background:#eef4fb}
+@media (max-width:620px){.ltscroll{max-height:300px}.ltrow{font-size:12px}.ltrow .ltn{width:44px}.ltrow .ltm{width:62px}}
+
+#planselect{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:13px;background:#fff;color:var(--ink);margin-top:6px}
+#pipemanual{width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:13px;margin:6px 0;background:#fff;color:var(--ink);direction:ltr;text-align:left}
+
+.ftab{width:100%;max-width:720px;border-collapse:collapse;font-size:12.5px}
+.ftab td{padding:6px 4px;border-bottom:1px solid var(--line2);vertical-align:middle}
+.ftab td.fl{text-align:left;direction:ltr;color:var(--ink);line-height:1.35}
+.ftab td.fv{width:120px;text-align:right}
+.ftab input{width:100%;box-sizing:border-box;padding:7px 8px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:13px;text-align:right;direction:ltr;background:#fff;color:var(--ink)}
+.ftab input[readonly]{background:#eef4fb;font-weight:800;color:#0f2b46}
+.calc{margin-top:10px;font-size:12.5px;line-height:1.7;direction:ltr;text-align:left;color:var(--ink)}
+.calc b{font-variant-numeric:tabular-nums}
+.cev{list-style:none;padding:0;margin:6px 0 0}
+.cev li{direction:ltr;text-align:left;font-size:12px;line-height:1.5;padding:5px 8px;margin-bottom:4px;background:#f6f8fb;border:1px solid var(--line2);border-radius:8px;color:#31465c;word-break:break-word}
+.cev li b{color:#0f2b46}
+.calc .warn2{background:#fff7e6;border:1px solid #f1d9a0;color:#7a4a00;border-radius:10px;padding:8px 10px;margin-top:8px;direction:ltr;text-align:left}
+.seg{display:flex;gap:8px;margin:0 0 12px}
+.seg button{flex:1;padding:10px 8px;border-radius:10px;border:1px solid var(--line);background:#fff;font:inherit;font-size:13.5px;font-weight:700;color:var(--ink);transition:none}
+.seg button.on{background:#0f2b46;color:#fff;border-color:#0f2b46}
+</style>
+</head>
+<body>
+<!-- ===== PAGE WORDING: the only place the title text lives ===== -->
+<script id="page-copy">
+window.PAGE_COPY = {
+  heading:  'Quantity Survey.Elec',
+  subtitle: 'حصر كميات الأعمال الكهربائية من ملفات DXF',
+  byline:   'Designed by Eng. Gamal Salem',
+  tabTitle: 'Quantity Survey.Elec — حصر كميات الأعمال الكهربائية'
+};
+</script>
+<div class="page">
+  <div class="card">
+
+    <header class="band">
+      <div class="lockup">
+        <svg class="mark" width="40" height="40" viewBox="0 0 40 40" role="img" aria-label="Eng. Gamal Salem">
+          <rect x="0.5" y="0.5" width="39" height="39" rx="11" fill="#123c69"/>
+          <rect x="0.5" y="0.5" width="39" height="39" rx="11" fill="none" stroke="#ffffff" stroke-opacity=".22"/>
+          <text x="20" y="20.6" text-anchor="middle" dominant-baseline="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="16.5" font-weight="700" letter-spacing=".8" fill="#ffffff">GS</text>
+        </svg>
+        <p class="byline" id="page-byline"></p>
+      </div>
+      <div class="titles">
+        <h1 id="page-title"></h1>
+        <p class="sub" id="page-sub"></p>
+      </div>
+      <span class="chip">DXF</span>
+    </header>
+
+    <div class="body">
+
+      <section class="step">
+        <div class="step-head"><span class="n">١</span><h2>اختار الملف</h2></div>
+        <label class="pick">اختار ملف DXF<input id="file" type="file" accept=".dxf,.DXF"></label>
+        <div class="file" id="fileinfo"></div>
+        <div id="status" class="status"></div>
+      </section>
+
+      <div id="empty" class="empty">
+        <h3>لسه مفيش ملف</h3>
+        <ul>
+          <li>اختار الرسم من الزرار اللي فوق، والملف بيتقري على الجهاز نفسه.</li>
+          <li>الجدول بيطلع بترتيب الليجند: رمز، وصف، شكل، عدد، ومجموع في الآخر.</li>
+          <li>تنزّل نفس الجدول إكسيل أو PDF، أو تنسخه وتحطه في شغلك.</li>
+        </ul>
+      </div>
+
+      <div id="nores" style="display:none">
+        <section class="step">
+          <div class="step-head"><span class="n">!</span><h2>مفيش ليجند</h2></div>
+          <p class="sub" style="color:var(--mut);margin:0 0 10px">مفيش كلمتين SYMBOL و DESCRIPTION في الملف، فمقدرتش أربط الرموز بالوصف. دي أسماء البلوكات الخام وعددها.</p>
+          <div class="wrap"><table><thead><tr><th>Block</th><th>Layer</th><th>Count</th></tr></thead><tbody id="blocks"></tbody></table></div>
+        </section>
+      </div>
+
+      <div id="result" style="display:none">
+        <div id="planwrap" style="display:none">
+          <section class="step">
+            <div class="step-head"><span class="n">١</span><h2>نوع الرسمة</h2></div>
+            <div class="cd">
+              <p class="lab">DETECTED PLAN TYPE</p>
+              <div class="big" id="plantype">—</div>
+              <p class="lab" id="planwhy">—</p>
+              <select id="planselect">
+                <option value="lighting">إنارة - LIGHTING</option>
+                <option value="socket">بريز - SOCKET</option>
+                <option value="fire">حريق - FIRE ALARM</option>
+                <option value="sound">صوت / PA - SOUND</option>
+                <option value="power">قوى - POWER</option>
+                <option value="other">حاجة تانية - OTHER</option>
+              </select>
+              <p class="facts">لو الاختيار غلط غيّره من هنا، وبيفضل معاك للرسمة دي.</p>
+            </div>
+          </section>
+        </div>
+        <div id="counts">
+        <section class="step">
+          <div class="step-head"><span class="n">٢</span><h2>الجدول</h2></div>
+          <div class="wrap"><table><thead><tr><th>Code</th><th>Description</th><th>Shape</th><th>Count</th></tr></thead><tbody id="tbody"></tbody></table></div>
+          <p class="facts" id="facts"></p>
+        </section>
+
+        <div id="textwrap" style="display:none">
+          <section class="step">
+            <div class="step-head"><span class="n">٣</span><h2>رموز مكتوبة كنص</h2></div>
+            <div class="wrap"><table><thead><tr><th>Code</th><th>Description</th><th>Shape</th><th>Count</th></tr></thead><tbody id="tbody2"></tbody></table></div>
+          </section>
+        </div>
+
+        </div>
+        <div id="conduitwrap" style="display:none">
+          <section class="step">
+            <div class="step-head"><span class="n">٤</span><h2>طول المواسير من لون اللجند (بالمتر)</h2></div>
+            <div id="conduitbody"></div>
+          </section>
+        </div>
+
+        <div id="formwrap" style="display:none">
+          <section class="step">
+            <div class="step-head"><span class="n">٥</span><h2>حصر المواسير</h2></div>
+            <div class="cd">
+              <div class="seg" id="discseg">
+                <button type="button" data-d="light" class="on">إنارة</button>
+                <button type="button" data-d="socket">مخارج</button>
+              </div>
+              <table class="ftab" id="lighttable"><tbody>
+                <tr><td class="fl">Ceiling hieght from F.F.L(M)</td><td class="fv"><input id="f_ceil" inputmode="decimal" placeholder="5"></td></tr>
+                <tr><td class="fl">Panel hieght from F.F.L(M)</td><td class="fv"><input id="f_panel" inputmode="decimal" placeholder="1.8"></td></tr>
+                <tr><td class="fl">Switch hieght from F.F.L(M) for single switch</td><td class="fv"><input id="f_sw" inputmode="decimal" placeholder="1.2"></td></tr>
+                <tr><td class="fl">No.of Switch</td><td class="fv"><input id="f_nsw" inputmode="decimal" placeholder="0"></td></tr>
+                <tr><td class="fl">Fixture hieght from F.F.L(M)</td><td class="fv"><input id="f_fix" inputmode="decimal" placeholder="2.4"></td></tr>
+                <tr><td class="fl">No.of Circuit</td><td class="fv"><input id="f_ncirc" inputmode="decimal" placeholder="20"></td></tr>
+                <tr><td class="fl">Waste</td><td class="fv"><input id="f_waste" inputmode="decimal" placeholder="1.1"></td></tr>
+                <tr><td class="fl">UPVC CONDUIT 25D From Ceiling Measurement</td><td class="fv"><input id="f_meas" inputmode="decimal" placeholder="247"></td></tr>
+                <tr><td class="fl"><b>Total PVC Conduit</b></td><td class="fv"><input id="f_total" readonly></td></tr>
+                <tr><td class="fl">FLEXIBL 25D</td><td class="fv"><input id="f_flex" inputmode="decimal" placeholder="78.6"></td></tr>
+              </tbody></table>
+              <div id="calcbox" class="calc"></div>
+
+              <table class="ftab" id="socktable" style="display:none"><tbody>
+                <tr><td class="fl">ceiling height from F.F.L(M)</td><td class="fv"><input id="s_ceil" inputmode="decimal" placeholder="3"></td></tr>
+                <tr><td class="fl">panel height from F.F.L(M)</td><td class="fv"><input id="s_panel" inputmode="decimal" placeholder="1.8"></td></tr>
+                <tr><td class="fl">Socket height from F.F.L(M)</td><td class="fv"><input id="s_sw" inputmode="decimal" placeholder="0.6"></td></tr>
+                <tr><td class="fl">No. of socket</td><td class="fv"><input id="s_nsock" inputmode="decimal" placeholder="2.4"></td></tr>
+                <tr><td class="fl">No. of circuit</td><td class="fv"><input id="s_ncirc" inputmode="decimal" placeholder="9"></td></tr>
+                <tr><td class="fl">Waste</td><td class="fv"><input id="s_waste" inputmode="decimal" placeholder="1.1"></td></tr>
+                <tr><td class="fl">UPVC COUNDUIT 25D From Plan</td><td class="fv"><input id="s_meas" inputmode="decimal" placeholder="237"></td></tr>
+                <tr><td class="fl"><b>Total UPVC Conduit</b></td><td class="fv"><input id="s_total" readonly></td></tr>
+              </tbody></table>
+              <div id="sockcalc" class="calc" style="display:none"></div>
+            </div>
+          </section>
+        </div>
+
+        <div id="ceilwrap" style="display:none">
+          <section class="step">
+            <div class="step-head"><span class="n">٦</span><h2>نوع السقف</h2></div>
+            <div class="cd">
+              <p class="lab">CEILING TYPE</p>
+              <div class="big" id="ceilanswer" style="font-size:24px">—</div>
+              <p class="lab" id="ceilwhy">—</p>
+              <div id="ceilevidence" class="facts"></div>
+            </div>
+          </section>
+        </div>
+
+        <div id="pipewrap" style="display:none">
+          <section class="step">
+            <div class="step-head"><span class="n">٧</span><h2>إجمالي المواسير من أسماء الطبقات</h2></div>
+            <div class="cd">
+              <p class="lab">TOTAL CONDUIT — كل طبقة اسمها فيه CONDUIT</p>
+              <div class="big" id="pipetotal">0.00<small>m</small></div>
+              <p class="lab" id="pipewhy">—</p>
+              <table class="mini cmp" id="pipetable"></table>
+              <div id="pipewarn"></div>
+              <p class="lab" style="margin-top:14px">Trays / busduct — مجموع لوحده، مش داخل في الرقم اللي فوق</p>
+              <div class="big" id="traytotal" style="font-size:24px">0.00<small>m</small></div>
+              <p class="lab" id="traywhy">—</p>
+              <p class="lab" style="margin-top:14px">أو اكتب اسم اللاير (أكتر من اسم بفاصلة)</p>
+              <input id="pipemanual" type="search" placeholder="ESOUND WIRE, PVC CONDUIT" />
+              <p class="lab" id="manualres">—</p>
+            </div>
+          </section>
+        </div>
+
+        <div id="layerpickwrap" style="display:none">
+          <section class="step">
+            <div class="step-head"><span class="n">٨</span><h2>الطبقات: علّم على الطبقة اللي عايز طولها (اختياري)</h2></div>
+            <div class="cd">
+              <p class="lab">إجمالي الطبقات المختارة</p>
+              <div class="big" id="tickedtotal">0.00<small>m</small></div>
+              <p class="lab" id="tickednames">مفيش طبقة مختارة</p>
+              <input id="layerfilter" type="search" placeholder="فلتر باسم الطبقة" />
+              <div id="layertable" class="ltscroll"></div>
+              <p class="facts" id="unitnote"></p>
+            </div>
+          </section>
+        </div>
+
+        <div id="lenwrap" style="display:none">
+          <section class="step">
+            <div class="step-head"><span class="n">٩</span><h2>الأطوال حسب الطبقة واللون (بالمتر)، قسم تاني</h2></div>
+            <div class="wrap"><table class="lentbl"><thead><tr><th>Layer</th><th>Colour</th><th>Note</th><th>Length m</th></tr></thead><tbody id="lenbody"></tbody></table></div>
+            <p class="facts" id="lennote"></p>
+          </section>
+        </div>
+
+        <section class="step">
+          <div class="step-head"><span class="n">١٠</span><h2>خد النتيجة</h2></div>
+          <div class="actions">
+            <button id="dlx" class="primary">نزّل إكسيل</button>
+            <button id="dlp" class="primary">نزّل PDF</button>
+            <button id="copy" class="ghost">انسخ الجدول</button>
+          </div>
+        </section>
+      </div>
+
+    </div>
+
+    <footer class="foot">الأرقام من قراية قسم ENTITIES بس. نسخ الرموز اللي جوه جدول الليجند مش محسوبة. الرسم مبيتبعتش لأي مكان.</footer>
+  </div>
+</div>
+
+<script>
+function parseDXF(text){
+  const L=text.split(/\r?\n/);const out=[];let inEnt=false;let cur=null;
+  for(let i=0;i+1<L.length;i+=2){
+    const c=parseInt(L[i].trim(),10);const v=L[i+1].replace(/\r$/,'');
+    if(c===0){
+      const t=v.trim();
+      if(t==='SECTION'){cur=null;continue}
+      if(t==='ENDSEC'){inEnt=false;cur=null;continue}
+      if(inEnt&&t!=='EOF'){cur={type:t,codes:[]};out.push(cur);continue}
+      cur=null;continue;
+    }
+    if(c===2&&!inEnt&&!cur&&L[i-1]!==undefined&&L[i-2]!==undefined&&L[i-2].trim()==='0'&&L[i-1].trim()==='SECTION'){inEnt=(v.trim()==='ENTITIES');continue}
+    if(cur)cur.codes.push([c,v]);
+  }
+  return out.map(raw=>{const o={type:raw.type,layer:'',name:'',x:0,y:0,text:'',sx:1};
+    for(const [c,v] of raw.codes){
+      if(c===8)o.layer=v.trim();
+      else if(c===2&&raw.type==='INSERT')o.name=v.trim();
+      else if(c===41&&raw.type==='INSERT')o.sx=parseFloat(v)||1;
+      else if(c===10&&o.x===0&&!o._x){o.x=parseFloat(v);o._x=1}
+      else if(c===20&&!o._y){o.y=parseFloat(v);o._y=1}
+      else if(c===1&&(raw.type==='TEXT'||raw.type==='MTEXT'||raw.type==='ATTRIB'))o.text+=v;
+      else if(c===3&&raw.type==='MTEXT')o.text=v+o.text;
+    }
+    return o});
+}
+function cleanText(t){
+  return t.replace(/\\[Ff][^;]*;/g,'').replace(/\\[HWQTCApx][^;]*;/g,'').replace(/\\[LlOoKk]/g,'').replace(/\\P/g,' ').replace(/\\~/g,' ').replace(/%%[cC]/g,'Ø').replace(/%%[dD]/g,'°').replace(/%%[pP]/g,'±').replace(/[{}]/g,'').replace(/\s+/g,' ').trim();
+}
+
+const median=a=>{const s=[...a].sort((x,y)=>x-y);return s.length?s[Math.floor(s.length/2)]:0};
+const pct=(a,p)=>{const s=[...a].sort((x,y)=>x-y);return s.length?s[Math.min(s.length-1,Math.floor(s.length*p))]:0};
+
+function analyze(E){
+  const warnings=[];
+  const T=E.filter(e=>e.type==='TEXT'||e.type==='MTEXT').map(e=>({...e,t:cleanText(e.text)})).filter(e=>e.t);
+  const I=E.filter(e=>e.type==='INSERT'&&e.name&&!e.name.startsWith('*'));
+  const heads=T.filter(e=>/^SYMBOLS?$/i.test(e.t));
+  const descH=T.filter(e=>/^DESCRIPTIONS?$/i.test(e.t));
+  if(!heads.length||!descH.length){return {ok:false,reason:'no-legend',blocks:countBlocks(I,new Set()),warnings}}
+  // choose header pair: SYMBOL with nearest DESCRIPTION at similar y, to the right
+  let pair=null;
+  for(const h of heads){for(const d of descH){const dy=Math.abs(h.y-d.y),dx=d.x-h.x;if(dx>0&&dy<Math.abs(dx)*0.2){if(!pair||dx<pair.D)pair={h,d,D:dx}}}}
+  if(!pair)return {ok:false,reason:'no-legend',blocks:countBlocks(I,new Set()),warnings};
+  const {h,D}=pair;const hx=h.x,hy=h.y;
+  // description texts: below header, right of symbol column
+  const cand=T.filter(e=>e.y<hy-D*0.01&&e.x>hx+D*0.2&&e.x<hx+D*3&&e.t.length>=3&&e!==pair.d);
+  const tol=D*0.03;
+  let descX=null;const xs=cand.filter(e=>e.t.length>=10).map(e=>e.x).sort((a,b)=>a-b);
+  for(const x of xs){if(xs.filter(v=>Math.abs(v-x)<=tol).length>=3){descX=x;break}}
+  if(descX===null)return {ok:false,reason:'no-desc',blocks:countBlocks(I,new Set()),warnings};
+  // contiguous vertical band of descriptions: stop at big gap
+  let desc=cand.filter(e=>Math.abs(e.x-descX)<=D*0.08).sort((a,b)=>b.y-a.y);
+  const gaps=[];for(let i=1;i<desc.length;i++)gaps.push(desc[i-1].y-desc[i].y);
+  const intra=pct(gaps.filter(g=>g>1e-6),0.2)||1;
+  const cut=[];
+  // trim at a gap bigger than 8x intra (end of table)
+  let end=desc.length;for(let i=1;i<desc.length;i++){if(desc[i-1].y-desc[i].y>intra*8){end=i;break}}
+  desc=desc.slice(0,end);
+  if(!desc.length)return {ok:false,reason:'no-desc',blocks:countBlocks(I,new Set()),warnings};
+  // group lines into rows
+  const yTop=hy,yBot=desc[desc.length-1].y-intra*3;
+  const bandL=hx-D*0.3,bandR=descX-D*0.01;
+  const inBand=e=>e.x>=bandL&&e.x<=bandR&&e.y<yTop&&e.y>=yBot;
+  const legI=I.filter(inBand);
+  const legT=T.filter(e=>inBand(e)&&e!==pair.h);
+  let groups=[];let g=[desc[0]];
+  for(let i=1;i<desc.length;i++){if(desc[i-1].y-desc[i].y>intra*1.5){groups.push(g);g=[]}g.push(desc[i])}
+  groups.push(g);
+  const legendTextSet=new Set([pair.h,pair.d,...desc,...legT]);
+  const rows=[];
+  const pad=intra*0.8;
+  const gb=groups.map(()=>({y0:0,y1:0}));
+  const S0=[...legI].sort((a,b)=>b.y-a.y);
+  const sp=[];for(let i=1;i<S0.length;i++)sp.push(S0[i-1].y-S0[i].y);
+  const symPitch=median(sp.filter(x=>x>1e-6))||intra;
+  const sameY=Math.max(intra*0.9,symPitch*0.5);
+  const cluster=syms=>{const A=[...syms].sort((a,b)=>b.y-a.y);const cl=[];for(const q of A){const last=cl[cl.length-1];if(last&&Math.abs(last[0].y-q.y)<sameY)last.push(q);else cl.push([q])}return cl};
+  for(let gi=0;gi<groups.length;gi++){
+    const gr=groups[gi];
+    const pushRow=(o)=>{o.gi=gi;rows.push(o)};
+    const ymax=gr[0].y,ymin=gr[gr.length-1].y;
+    gb[gi]={y0:ymin-pad,y1:ymax+pad};
+    const text=gr.map(e=>e.t).join(' ');
+    const symsAll=legI.filter(e=>e.y<=ymax+pad*1.5&&e.y>=ymin-pad*1.5);
+    const cl=cluster(symsAll).filter(c=>{const cy=c.reduce((a,q)=>a+q.y,0)/c.length;return cy>=ymin-intra*0.5&&cy<=ymax+intra*0.5});
+    if(cl.length>1&&gr.length>=2*cl.length){
+      const cen=cl.map(c=>c.reduce((a,q)=>a+q.y,0)/c.length);
+      const mid=[];for(let i=0;i<cen.length-1;i++)mid.push((cen[i]+cen[i+1])/2);
+      const buck=cl.map(()=>[]);
+      for(const e of gr){let idx=0;for(let i=0;i<cen.length;i++){const hi=i===0?Infinity:mid[i-1];const lo=i===cen.length-1?-Infinity:mid[i];if(e.y<hi&&e.y>=lo){idx=i;break}}buck[idx].push(e)}
+      for(let i=0;i<cl.length;i++){
+        if(!buck[i].length)continue;
+        const tt=buck[i].map(e=>e.t).join(' ');
+        const nm=[...new Set(cl[i].sort((a,b)=>b.y-a.y).map(q=>q.name))];
+        for(const n of nm)pushRow({kind:'block',code:n,desc:tt,conf:nm.length>1?'med':'high',note:nm.length>1?'shared':''});
+      }
+      continue;
+    }
+    const syms=symsAll;
+    if(syms.length){
+      const names=[...new Set(syms.sort((a,b)=>b.y-a.y).map(q=>q.name))];
+      for(const n of names)pushRow({kind:'block',code:n,desc:text,conf:names.length>1?'med':'high',note:names.length>1?'shared':''});
+    }else{
+      const ts=legT.filter(e=>e.y<=ymax+pad*2&&e.y>=ymin-pad*2&&e.t.length<=14).sort((a,b)=>b.y-a.y);
+      if(ts.length){pushRow({kind:'text',code:ts.map(t=>t.t).join(' '),parts:ts.map(t=>t.t),desc:text,conf:'med',note:''})}
+      else pushRow({kind:'none',code:'?',desc:text,conf:'low',note:'nosym'});
+    }
+  }
+  for(let i=1;i<gb.length;i++){
+    const mid=(gb[i-1].y0+gb[i].y1)/2;
+    if(gb[i].y1>mid)gb[i].y1=mid;
+    if(gb[i-1].y0<mid)gb[i-1].y0=mid;
+  }
+  const cellX0=bandL,cellX1=descX-D*0.02;
+  for(const r of rows){
+    if(typeof r.gi!=='number')continue;
+    const b=gb[r.gi];if(!b)continue;
+    r.cell={x0:cellX0,y0:b.y0,x1:cellX1,y1:b.y1};
+  }
+  // legend symbols not claimed by any group
+  const claimed=new Set(rows.filter(r=>r.kind==='block').map(r=>r.code));
+  for(const s of legI){if(!claimed.has(s.name)){claimed.add(s.name);rows.push({kind:'block',code:s.name,desc:'',conf:'low',note:'nodesc'})}}
+  // plan
+  const legInsSet=new Set(legI);
+  const plan=I.filter(e=>!legInsSet.has(e));
+  const byName={};for(const e of plan){(byName[e.name]=byName[e.name]||[]).push(e)}
+  // frame detection
+  const frame={};
+  for(const [n,P] of Object.entries(byName)){
+    if(P.length<8)continue;
+    const fx=P.map(p=>p.x),fy=P.map(p=>p.y);
+    const x0=Math.min(...fx),x1=Math.max(...fx),y0=Math.min(...fy),y1=Math.max(...fy);
+    const w=x1-x0,hh=y1-y0;if(w<=0||hh<=0)continue;
+    const tx=w*0.01,ty=hh*0.01;
+    const onB=P.filter(p=>Math.abs(p.x-x0)<=tx||Math.abs(p.x-x1)<=tx||Math.abs(p.y-y0)<=ty||Math.abs(p.y-y1)<=ty);
+    if(onB.length/P.length<0.85)continue;
+    // regular spacing along sides
+    let reg=0,tot=0;
+    for(const side of [[p=>p.y,y0],[p=>p.y,y1]]){
+      const S=P.filter(p=>Math.abs(side[0](p)-side[1])<=ty).map(p=>p.x).sort((a,b)=>a-b);
+      for(let i=2;i<S.length;i++){const a=S[i]-S[i-1],b=S[i-1]-S[i-2];tot++;if(Math.abs(a-b)<=Math.max(a,b)*0.02||Math.abs(a-2*b)<=b*0.05||Math.abs(b-2*a)<=a*0.05)reg++}
+    }
+    for(const side of [[p=>p.x,x0],[p=>p.x,x1]]){
+      const S=P.filter(p=>Math.abs(side[0](p)-side[1])<=tx).map(p=>p.y).sort((a,b)=>a-b);
+      for(let i=2;i<S.length;i++){const a=S[i]-S[i-1],b=S[i-1]-S[i-2];tot++;if(Math.abs(a-b)<=Math.max(a,b)*0.02||Math.abs(a-2*b)<=b*0.05||Math.abs(b-2*a)<=a*0.05)reg++}
+    }
+    if(tot>=4&&reg/tot>=0.8)frame[n]={onBorder:onB.length,total:P.length};
+  }
+  // plan text counts
+  const planT=T.filter(e=>!legendTextSet.has(e));
+  const textCount=(s,comb)=>{const S=s.toUpperCase();return planT.filter(e=>{const t=e.t.toUpperCase();return t===S||(comb&&t.startsWith(S+'/'))}).length};
+  for(const r of rows){
+    if(r.kind==='block'){r.count=(byName[r.code]||[]).length;r.scales=(byName[r.code]||[]).map(p=>Math.abs(p.sx)||1);if(frame[r.code])r.frame=frame[r.code]}
+    else if(r.kind==='text'){let c=textCount(r.code,true),how='full';if(!c&&r.parts.length>1){c=textCount(r.parts[0],true);how='first'}r.count=c;r.note=how==='first'?'textfirst':'text'}
+    else r.count=null;
+  }
+  // overlay symbols: a block name drawn inside a legend cell that also holds another name,
+  // and which shows up in more than one cell, is a part of the symbol (an arrow next to the
+  // exit-sign box, for example), not an item of its own. Drop those rows.
+  const byGi={};
+  for(const r of rows){if(r.kind==='block'&&typeof r.gi==='number'){(byGi[r.gi]=byGi[r.gi]||new Set()).add(r.code)}}
+  const cellsOf={};
+  for(const gi of Object.keys(byGi))for(const n of byGi[gi]){(cellsOf[n]=cellsOf[n]||[]).push(gi)}
+  const overlay=new Set();
+  for(const n of Object.keys(cellsOf)){const gs=cellsOf[n];if(gs.length<2)continue;if(gs.some(gi=>byGi[gi].size>1))overlay.add(n)}
+  if(overlay.size){for(let i=rows.length-1;i>=0;i--){const r=rows[i];if(r.kind==='block'&&overlay.has(r.code))rows.splice(i,1)}}
+  // duplicate codes: the number shows on every row, but the code counts once in the total
+  const seen=new Set();
+  for(const r of rows){
+    if(r.kind==='none'){if(r.count==null){r.count=0;r.countShown=0;r.noSym=true}continue}
+    if(seen.has(r.code))r.dup=true;else seen.add(r.code);
+    r.countShown=r.count;
+  }
+  // not in legend
+  const other=Object.entries(byName).filter(([n])=>!claimed.has(n)).map(([n,P])=>({name:n,count:P.length,layer:P[0].layer,frame:!!frame[n]})).sort((a,b)=>b.count-a.count);
+  // address-layer texts
+  const addr={};for(const e of planT){if(/ADDRESS/i.test(e.layer)){const a=addr[e.layer]=addr[e.layer]||{addresses:0,labels:{}};if(/#\d+/.test(e.t)&&!/^LOOP/i.test(e.t))a.addresses++;else a.labels[e.t]=(a.labels[e.t]||0)+1}}
+  return {ok:true,rows,other,addr,warnings,legendCount:legI.length,groups:groups.length};
+}
+function countBlocks(I,skip){const m={};for(const e of I){if(skip.has(e))continue;const k=e.name;m[k]=m[k]||{name:k,layer:e.layer,count:0};m[k].count++}return Object.values(m).sort((a,b)=>b.count-a.count)}
+
+</script>
+<script>
+const aci=n=>{
+  if(n===7||n===255||n===0)return '#251f21';
+  const base={1:'#ff0000',2:'#e6b800',3:'#00a000',4:'#00b4c8',5:'#0000ff',6:'#d000d0',8:'#808080',9:'#c0c0c0'};
+  if(base[n])return base[n];
+  if(n>=250&&n<=254)return ['#333333','#505050','#696969','#828282','#bebebe'][n-250];
+  if(n>=10&&n<=249){const k=Math.floor((n-10)/10),j=(n-10)%10;const h=(k*15)%360;const s=j%2===0?1:0.5;const v=[1,0.8,0.6,0.5,0.3][Math.floor(j/2)];
+    const f=(nn)=>{const kk=(nn+h/60)%6;return v-v*s*Math.max(Math.min(kk,4-kk,1),0)};
+    const c=x=>Math.round(f(x)*255).toString(16).padStart(2,'0');return '#'+c(5)+c(3)+c(1)}
+  return '#251f21';
+};
+const tc=n=>'#'+(n&0xffffff).toString(16).padStart(6,'0');
+const mul=(m,n)=>[m[0]*n[0]+m[2]*n[1],m[1]*n[0]+m[3]*n[1],m[0]*n[2]+m[2]*n[3],m[1]*n[2]+m[3]*n[3],m[0]*n[4]+m[2]*n[5]+m[4],m[1]*n[4]+m[3]*n[5]+m[5]];
+const ap=(m,p)=>[m[0]*p[0]+m[2]*p[1]+m[4],m[1]*p[0]+m[3]*p[1]+m[5]];
+const arcPts=(cx,cy,r,a0,a1,ccw=true,n=24)=>{let d=a1-a0;if(ccw){while(d<=0)d+=360}else{while(d>=0)d-=360}const k=Math.max(4,Math.ceil(Math.abs(d)/360*n));const o=[];for(let i=0;i<=k;i++){const a=(a0+d*i/k)*Math.PI/180;o.push([cx+r*Math.cos(a),cy+r*Math.sin(a)])}return o};
+const bulgePts=(p,q,b)=>{
+  if(!b)return [q];
+  const dx=q[0]-p[0],dy=q[1]-p[1],c=Math.hypot(dx,dy);
+  if(!c)return [q];
+  const th=4*Math.atan(b);
+  if(!isFinite(th)||Math.abs(th)<1e-6)return [q];
+  const d=(c/2)/Math.tan(th/2);
+  const nx=-dy/c,ny=dx/c;
+  const cx=(p[0]+q[0])/2+nx*d,cy=(p[1]+q[1])/2+ny*d;
+  const R=Math.hypot(p[0]-cx,p[1]-cy);
+  if(!isFinite(R)||R<=0)return [q];
+  const a0=Math.atan2(p[1]-cy,p[0]-cx);
+  const k=Math.max(2,Math.ceil(Math.abs(th)/(Math.PI/12)));
+  const o=[];
+  for(let i=1;i<=k;i++){const a=a0+th*i/k;o.push([cx+R*Math.cos(a),cy+R*Math.sin(a)])}
+  o[o.length-1]=q;
+  return o};
+let __pbCache=null,__pbKey=null;
+function parseBlocks(text){
+  if(__pbKey===text&&__pbCache)return __pbCache;
+  const L=text.split(/\r?\n/);const pairs=[];for(let i=0;i+1<L.length;i+=2)pairs.push([parseInt(L[i].trim(),10),L[i+1].replace(/\r$/,'')]);
+  let sec='';const layers={};const blocks={};blocks['*MODEL']={name:'*MODEL',base:[0,0],ents:[]};let curB=null,cur=null,inTable='',curL=null;
+  for(let i=0;i<pairs.length;i++){
+    const [c,v]=pairs[i];const t=v.trim();
+    if(c===0){
+      if(t==='SECTION'){sec=(pairs[i+1]&&pairs[i+1][0]===2)?pairs[i+1][1].trim():'';i++;cur=null;continue}
+      if(t==='ENDSEC'){sec='';cur=null;continue}
+      if(sec==='TABLES'){if(t==='LAYER'){curL={};cur=null;layers._cur=curL;continue}else{curL=null;continue}}
+      if(sec==='BLOCKS'){
+        if(t==='BLOCK'){curB={name:'',base:[0,0],ents:[]};cur=curB;cur.isBlock=true;continue}
+        if(t==='ENDBLK'){if(curB&&curB.name)blocks[curB.name]=curB;curB=null;cur=null;continue}
+        if(curB){cur={type:t,codes:[]};curB.ents.push(cur);continue}
+      }
+      if(sec==='ENTITIES'){cur={type:t,codes:[]};blocks['*MODEL'].ents.push(cur);continue}
+      cur=null;continue;
+    }
+    if(sec==='ENTITIES'&&cur){cur.codes.push([c,v]);continue}
+    if(sec==='TABLES'&&curL){if(c===2)curL.name=v.trim();else if(c===62)curL.color=parseInt(v,10);if(curL.name&&curL.color!==undefined)layers[curL.name]=curL.color;continue}
+    if(sec==='BLOCKS'&&curB){
+      if(cur===curB){if(c===2&&!curB.name)curB.name=t;else if(c===10)curB.base[0]=parseFloat(v);else if(c===20)curB.base[1]=parseFloat(v);continue}
+      if(cur)cur.codes.push([c,v]);
+    }
+  }
+  delete layers._cur;
+  const res={blocks,layers};__pbKey=text;__pbCache=res;return res;
+}
+const g=(codes,c,def)=>{for(const x of codes)if(x[0]===c)return x[1];return def};
+const gn=(codes,c,def)=>{const v=g(codes,c);return v===undefined?def:parseFloat(v)};
+const all=(codes,c)=>codes.filter(x=>x[0]===c).map(x=>parseFloat(x[1]));
+
+function colorOf(codes,layers,inherit){
+  const t=g(codes,420);if(t!==undefined)return tc(parseInt(t,10));
+  const c=g(codes,62);
+  if(c!==undefined){const n=parseInt(c,10);if(n>0&&n<256)return aci(n);if(n===0)return inherit||aci(7)}
+  const l=g(codes,8);if(l&&layers[l]!==undefined&&Math.abs(layers[l])!==0&&!(l==='0'&&inherit))return aci(Math.abs(layers[l]));
+  return inherit||aci(7);
+}
+function hatchLoops(codes){
+  const loops=[];let i=0;const n=codes.length;let nl=0;
+  while(i<n&&codes[i][0]!==91)i++;
+  if(i>=n)return loops;nl=parseInt(codes[i][1],10);i++;
+  for(let k=0;k<nl&&i<n;k++){
+    while(i<n&&codes[i][0]!==92)i++;if(i>=n)break;
+    const flag=parseInt(codes[i][1],10);i++;const pts=[];
+    if(flag&2){
+      let nv=0;let bulgeFlag=0;
+      while(i<n&&codes[i][0]!==93){if(codes[i][0]===72)bulgeFlag=parseInt(codes[i][1],10);i++}
+      nv=parseInt(codes[i][1],10);i++;
+      let verts=[];
+      while(i<n&&verts.length<nv){if(codes[i][0]===10){const x=parseFloat(codes[i][1]);let y=0;if(codes[i+1]&&codes[i+1][0]===20){y=parseFloat(codes[i+1][1]);i++}let b=0;if(codes[i+1]&&codes[i+1][0]===42){b=parseFloat(codes[i+1][1]);i++}verts.push([x,y,b])}i++}
+      for(let j=0;j<verts.length;j++){const p=verts[j],q=verts[(j+1)%verts.length];if(j===0)pts.push([p[0],p[1]]);for(const r of bulgePts(p,q,p[2]))pts.push(r)}
+    }else{
+      while(i<n&&codes[i][0]!==93)i++;const ne=parseInt(codes[i][1],10);i++;
+      for(let e=0;e<ne&&i<n;e++){
+        while(i<n&&codes[i][0]!==72)i++;if(i>=n)break;const et=parseInt(codes[i][1],10);i++;const o={};
+        while(i<n&&![72,97,92].includes(codes[i][0])){o[codes[i][0]]=codes[i][1];i++}
+        if(et===1)pts.push([parseFloat(o[10]),parseFloat(o[20])],[parseFloat(o[11]),parseFloat(o[21])]);
+        else if(et===2){const ccw=o[73]===undefined?true:parseInt(o[73],10)!==0;for(const p of arcPts(parseFloat(o[10]),parseFloat(o[20]),parseFloat(o[40]),parseFloat(o[50]),parseFloat(o[51]),ccw))pts.push(p)}
+        else if(et===3){const cx=parseFloat(o[10]),cy=parseFloat(o[20]),mx=parseFloat(o[11]),my=parseFloat(o[21]),ra=parseFloat(o[40]);const a=Math.hypot(mx,my),b=a*ra,rot=Math.atan2(my,mx);let s=parseFloat(o[50]),t=parseFloat(o[51]);const ccw=o[73]===undefined?true:parseInt(o[73],10)!==0;
+          let d=t-s;if(ccw){while(d<=0)d+=360}else{while(d>=0)d-=360}const kk=24;for(let q=0;q<=kk;q++){const ang=(s+d*q/kk)*Math.PI/180;const ex=a*Math.cos(ang),ey=b*Math.sin(ang);pts.push([cx+ex*Math.cos(rot)-ey*Math.sin(rot),cy+ex*Math.sin(rot)+ey*Math.cos(rot)])}}
+      }
+    }
+    while(i<n&&codes[i][0]!==92&&codes[i][0]!==97&&codes[i][0]!==75)i++;
+    if(i<n&&codes[i][0]===97){const c=parseInt(codes[i][1],10);i++;i+=0}
+    if(pts.length)loops.push(pts);
+  }
+  return loops;
+}
+function collect(def,blocks,layers,M,inherit,depth,out){
+  if(depth>4||out.n>4000)return;
+  for(const e of def.ents){
+    const cd=e.codes;const col=colorOf(cd,layers,inherit);const T=e.type;
+    const P=(pts,closed,fill)=>{out.n++;out.items.push({pts:pts.map(p=>ap(M,[p[0]-def.base[0],p[1]-def.base[1]])),closed,fill,col,layer:g(cd,8,'')})};
+    if(T==='LINE')P([[gn(cd,10,0),gn(cd,20,0)],[gn(cd,11,0),gn(cd,21,0)]],false);
+    else if(T==='LWPOLYLINE'){
+      const xs=all(cd,10),ys=all(cd,20);const bs=[];let vi=-1;for(const [c,v] of cd){if(c===10){vi++;bs[vi]=0}else if(c===42&&vi>=0)bs[vi]=parseFloat(v)}
+      const closed=(parseInt(g(cd,70,'0'),10)&1)===1;const pts=[];const nv=xs.length;
+      for(let i=0;i<nv;i++){const p=[xs[i],ys[i]];if(i===0)pts.push(p);const q=i+1<nv?[xs[i+1],ys[i+1]]:(closed?[xs[0],ys[0]]:null);if(q)for(const r of bulgePts(p,q,bs[i]||0))pts.push(r)}
+      P(pts,closed);
+    }
+    else if(T==='CIRCLE'){const r=gn(cd,40,0);P(arcPts(gn(cd,10,0),gn(cd,20,0),r,0,360,true,36),true)}
+    else if(T==='ARC')P(arcPts(gn(cd,10,0),gn(cd,20,0),gn(cd,40,0),gn(cd,50,0),gn(cd,51,360)),false);
+    else if(T==='ELLIPSE'){const cx=gn(cd,10,0),cy=gn(cd,20,0),mx=gn(cd,11,0),my=gn(cd,21,0),ra=gn(cd,40,1);const a=Math.hypot(mx,my),b=a*ra,rot=Math.atan2(my,mx);const s=gn(cd,41,0),t=gn(cd,42,2*Math.PI);let d=t-s;while(d<=0)d+=2*Math.PI;const pts=[];for(let q=0;q<=36;q++){const ang=s+d*q/36;const ex=a*Math.cos(ang),ey=b*Math.sin(ang);pts.push([cx+ex*Math.cos(rot)-ey*Math.sin(rot),cy+ex*Math.sin(rot)+ey*Math.cos(rot)])}P(pts,d>=2*Math.PI-1e-3)}
+    else if(T==='SOLID'){const a=[gn(cd,10,0),gn(cd,20,0)],b=[gn(cd,11,0),gn(cd,21,0)],c=[gn(cd,12,0),gn(cd,22,0)],d=[gn(cd,13,0),gn(cd,23,0)];P([a,b,d,c],true,true)}
+    else if(T==='HATCH'){for(const lp of hatchLoops(cd))P(lp,true,parseInt(g(cd,70,'1'),10)===1?col:false)}
+    else if((T==='TEXT'||T==='MTEXT')&&out.n<4000){
+      const raw=(g(cd,1,'')||'').replace(/\\[A-Za-z][^;]*;/g,'').replace(/[{}]/g,'').trim();if(!raw||raw.length>12)continue;
+      const h=gn(cd,40,0);if(!(h>0))continue;const p=ap(M,[gn(cd,10,0)-def.base[0],gn(cd,20,0)-def.base[1]]);const sc=Math.hypot(M[0],M[1]);
+      const hh=h*sc,w=hh*0.6*raw.length;out.n++;out.items.push({text:raw,pts:[[p[0],p[1]],[p[0]+w,p[1]+hh]],h:hh,w,x:p[0],y:p[1],col});
+    }
+    else if(T==='INSERT'){
+      const nm=(g(cd,2,'')||'').trim();const d2=blocks[nm];if(!d2)continue;
+      const sx=gn(cd,41,1),sy=gn(cd,42,sx),rot=gn(cd,50,0)*Math.PI/180;const ix=gn(cd,10,0),iy=gn(cd,20,0);
+      const cs=Math.cos(rot),sn=Math.sin(rot);
+      const I=[cs*sx,sn*sx,-sn*sy,cs*sy,ix-def.base[0],iy-def.base[1]];
+      const M2=mul(M,I);collect(d2,blocks,layers,M2,col===aci(7)&&!g(cd,62)?inherit:col,depth+1,out);
+    }
+  }
+}
+function polyAssemble(ents){
+  const out=[];let pl=null;
+  for(const e of ents){
+    if(e.type==='POLYLINE'){pl={type:'LWPOLYLINE',codes:[...e.codes.filter(x=>x[0]!==10&&x[0]!==20&&x[0]!==42)]};out.push(pl)}
+    else if(e.type==='VERTEX'&&pl){pl.codes.push([10,g(e.codes,10,'0')],[20,g(e.codes,20,'0')]);const b=g(e.codes,42);if(b!==undefined)pl.codes.push([42,b])}
+    else if(e.type==='SEQEND')pl=null;
+    else out.push(e);
+  }
+  return out;
+}
+function itemsFrom(def,pb){
+  const out={items:[],n:0};
+  collect(def,pb.blocks,pb.layers,[1,0,0,1,0,0],null,0,out);
+  return out.items.filter(it=>it.pts.length>=2&&it.pts.every(p=>isFinite(p[0])&&isFinite(p[1])));
+}
+function renderItems(items){
+  if(!items||!items.length)return null;
+  let x0=1e300,y0=1e300,x1=-1e300,y1=-1e300;
+  for(const it of items)for(const p of it.pts){x0=Math.min(x0,p[0]);x1=Math.max(x1,p[0]);y0=Math.min(y0,p[1]);y1=Math.max(y1,p[1])}
+  const w=x1-x0,h=y1-y0,sz=Math.max(w,h);
+  if(!(sz>0)||!isFinite(sz))return null;
+  const pad=sz*0.06;const vx=x0-pad-(sz-w)/2,vy=-y1-pad-(sz-h)/2,vs=sz+2*pad;
+  const f=n=>Math.round(n*1000)/1000;
+  let s=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${f(vx)} ${f(vy)} ${f(vs)} ${f(vs)}" width="40" height="40" preserveAspectRatio="xMidYMid meet">`;
+  const texts=items.filter(i=>i.text);const fills=items.filter(i=>i.fill&&!i.text),lines=items.filter(i=>!i.fill&&!i.text);
+  for(const it of fills){s+=`<path d="M${it.pts.map(p=>f(p[0])+' '+f(-p[1])).join('L')}Z" fill="${it.fill}" fill-opacity="0.85" stroke="none"/>`}
+  for(const it of lines){s+=`<path d="M${it.pts.map(p=>f(p[0])+' '+f(-p[1])).join('L')}${it.closed?'Z':''}" fill="none" stroke="${it.col}" stroke-width="1" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>`}
+  for(const it of texts){const esc=it.text.replace(/&/g,'&amp;').replace(/</g,'&lt;');s+=`<text x="${f(it.x)}" y="${f(-it.y)}" font-size="${f(it.h)}" fill="${it.col}" font-family="sans-serif" textLength="${f(it.w)}" lengthAdjust="spacingAndGlyphs">${esc}</text>`}
+  return s+'</svg>';
+}
+function thumbSVG(name,pb){
+  const def=pb.blocks[name];if(!def)return null;
+  return renderItems(itemsFrom({...def,ents:polyAssemble(def.ents)},pb));
+}
+
+// shapes drawn straight in the drawing (no block): take whatever sits in the legend cell
+const GEOMT={LINE:1,LWPOLYLINE:1,POLYLINE:1,ARC:1,CIRCLE:1,ELLIPSE:1,SOLID:1,INSERT:1,HATCH:1,'3DFACE':1,TRACE:1,DONUT:1};
+function geomSVG(pb,cell,modelEnts){
+  if(!cell)return null;
+  const model=pb.blocks['*MODEL'];if(!model)return null;
+  const ents=modelEnts||polyAssemble(model.ents);
+  const w=Math.max(cell.x1-cell.x0,1e-9),h=Math.max(cell.y1-cell.y0,1e-9);
+  const mx=Math.max(w*0.1,h*0.3),my=h*0.25;
+  const pick=ents.filter(e=>{
+    if(!e.codes||!GEOMT[e.type])return false;
+    const x=gn(e.codes,10,NaN),y=gn(e.codes,20,NaN);
+    if(!isFinite(x)||!isFinite(y))return false;
+    return x>=cell.x0-mx&&x<=cell.x1+mx&&y>=cell.y0-my&&y<=cell.y1+my;
+  });
+  if(!pick.length)return null;
+  const diagMax=Math.hypot(w,h)*1.7;
+  const boxed=it=>{
+    if(it.text)return null;
+    let a0=1e300,b0=1e300,a1=-1e300,b1=-1e300;
+    for(const p of it.pts){a0=Math.min(a0,p[0]);a1=Math.max(a1,p[0]);b0=Math.min(b0,p[1]);b1=Math.max(b1,p[1])}
+    if(!isFinite(a0)||!isFinite(b0))return null;
+    return {a0,a1,b0,b1,iw:a1-a0,ih:b1-b0};
+  };
+  const keep=(it,b,slack)=>{
+    const tx=w*slack,ty=h*slack;
+    if(b.a0<cell.x0-tx||b.a1>cell.x1+tx||b.b0<cell.y0-ty||b.b1>cell.y1+ty)return false;
+    if(Math.hypot(b.iw,b.ih)>diagMax)return false;
+    // drop the legend table's own rules: lines spanning almost the whole cell in one axis
+    if(b.iw>w*0.92&&b.ih<h*0.02)return false;
+    if(b.ih>h*0.92&&b.iw<w*0.02)return false;
+    return true;
+  };
+  const raw=itemsFrom({ents:pick,base:[0,0]},pb);
+  const fit=(tx,ty,diagK)=>{
+    const out=[];
+    for(const it of raw){
+      const b=boxed(it);if(!b)continue;
+      if(b.a0<cell.x0-tx||b.a1>cell.x1+tx||b.b0<cell.y0-ty||b.b1>cell.y1+ty)continue;
+      if(Math.hypot(b.iw,b.ih)>diagMax*diagK)continue;
+      // drop the legend table's own rules: lines spanning almost the whole cell in one axis
+      if(b.iw>w*0.92&&b.ih<h*0.02)continue;
+      if(b.ih>h*0.92&&b.iw<w*0.02)continue;
+      // the centre must sit in the cell, so a neighbour row's symbol never leaks in
+      const cx=(b.a0+b.a1)/2,cy=(b.b0+b.b1)/2;
+      if(cx<cell.x0||cx>cell.x1||cy<cell.y0-h*0.2||cy>cell.y1+h*0.2)continue;
+      out.push(it);
+    }
+    return out;
+  };
+  let items=fit(w*0.08,h*0.35,1);
+  if(!items.length)items=fit(w*0.3,h*1.1,1.3);
+  if(!items.length)return null;
+  return renderItems(items);
+}
+
+function textSVG(s){
+  const t=String(s==null?'':s).trim().replace(/\s+/g,' ');
+  if(!t||t.length>12)return null;
+  const fs=20,w=Math.max(10,t.length*fs*0.62);
+  const f=n=>Math.round(n*100)/100;
+  const xesc=t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${f(w+6)} 34" width="40" height="40" preserveAspectRatio="xMidYMid meet"><text x="3" y="25" font-size="20" fill="#251f21" font-family="sans-serif" textLength="${f(w)}" lengthAdjust="spacingAndGlyphs">${xesc}</text></svg>`;
+}
+
+function placeholderSVG(){
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="40" height="40" preserveAspectRatio="xMidYMid meet"><path d="M8.5 8.5L31.5 8.5L31.5 31.5L8.5 31.5Z" fill="none" stroke="#c9d2dd" stroke-width="1" vector-effect="non-scaling-stroke" stroke-dasharray="3 2.5" stroke-linejoin="round"/><path d="M15 20L25 20" fill="none" stroke="#b9c3d0" stroke-width="1.4" vector-effect="non-scaling-stroke"/></svg>`;
+}
+
+// one svg per row, never null: block -> legend cell geometry -> text glyph -> neutral marker
+function buildShapes(text,rows){
+  const pb=parseBlocks(text);
+  const model=pb.blocks['*MODEL'];
+  let modelEnts=null;
+  try{ modelEnts=model?polyAssemble(model.ents):[] }catch(e){ modelEnts=[] }
+  const out=[];
+  for(const r of rows||[]){
+    let s=null;
+    if(r&&r.kind==='block'&&r.code){try{s=thumbSVG(r.code,pb)}catch(e){s=null}}
+    if(!s&&r&&r.cell){try{s=geomSVG(pb,r.cell,modelEnts)}catch(e){s=null}}
+    out.push(s||placeholderSVG());
+  }
+  return out;
+}
+
+function buildThumbs(text,names){
+  const pb=parseBlocks(text);const o={};
+  for(const n of names){try{o[n]=thumbSVG(n,pb)}catch(e){o[n]=null}}
+  return o;
+}
+
+const STRIPRE=/\b(STRIP|COVE)\b|PER\s*METE?R|\/\s*METE?R|\bW\/M\b/i;
+const UNIT_F={1:0.0254,2:0.3048,3:1609.344,4:0.001,5:0.01,6:1,7:1000,8:2.54e-8,9:2.54e-5,10:0.9144,11:1e-10,12:1e-9,13:1e-6,14:0.1,15:10,16:100,17:1e9};
+function insUnits(text){const m=text.match(/\$INSUNITS\s*\r?\n\s*70\s*\r?\n\s*(\d+)/);return m?parseInt(m[1],10):null}
+const plen=(pts,closed)=>{let s=0;for(let i=1;i<pts.length;i++)s+=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);if(closed&&pts.length>2)s+=Math.hypot(pts[0][0]-pts[pts.length-1][0],pts[0][1]-pts[pts.length-1][1]);return s};
+let __itCache=null,__itKey=null;
+function itemsOf(def,pb){
+  if(__itKey===def.ents&&__itCache)return __itCache;
+  const out={items:[],n:0};collect(def,pb.blocks,pb.layers,[1,0,0,1,0,0],null,0,out);
+  const res=out.items.filter(i=>!i.text&&!i.fill&&i.pts.length>=2);
+  __itKey=def.ents;__itCache=res;return res;
+}
+function blockOwnLength(name,pb){
+  const def=pb.blocks[name];if(!def)return null;
+  const it=itemsOf(def,pb);if(!it.length)return null;
+  const open=it.filter(i=>!i.closed);const ol=open.reduce((s,i)=>s+plen(i.pts,false),0);
+  if(ol>0)return {len:ol,how:'open'};
+  let best=0;for(const i of it){const xs=i.pts.map(p=>p[0]),ys=i.pts.map(p=>p[1]);best=Math.max(best,Math.max(Math.max(...xs)-Math.min(...xs),Math.max(...ys)-Math.min(...ys)))}
+  return best>0?{len:best,how:'outline'}:null;
+}
+function itemBox(it){const xs=it.pts.map(p=>p[0]),ys=it.pts.map(p=>p[1]);return {w:Math.max.apply(null,xs)-Math.min.apply(null,xs),h:Math.max.apply(null,ys)-Math.min.apply(null,ys),cx:(Math.max.apply(null,xs)+Math.min.apply(null,xs))/2,cy:(Math.max.apply(null,ys)+Math.min.apply(null,ys))/2}}
+function inCell(b,c){return b.cx>=c.x0&&b.cx<=c.x1&&b.cy>=c.y0&&b.cy<=c.y1}
+function measureRows(text,a){
+  const u=insUnits(text);const known=u!==null&&UNIT_F[u]!==undefined;const assumed=!known;const f=known?UNIT_F[u]:0.001;const pb=parseBlocks(text);
+  const modelItems=itemsOf({name:'*MODEL',base:[0,0],ents:pb.blocks['*MODEL'].ents},pb);
+  const cellList=a.rows.map(r=>r.cell).filter(Boolean);
+  const boxes=modelItems.map(it=>({it:it,b:itemBox(it)}));
+  const planBoxes=boxes.filter(o=>!cellList.some(c=>inCell(o.b,c)));
+  const unitName={0:'unitless',1:'in',2:'ft',3:'mile',4:'mm',5:'cm',6:'m',7:'km',8:'microin',9:'mil',10:'yd',11:'angstrom',12:'nm',13:'micron',14:'dm',15:'dam',16:'hm',17:'gm'}[u];
+  // strip/cove lines drawn directly in model space, by layer
+  const model={ents:pb.blocks['*MODEL'].ents.filter(e=>(e.type==='LINE'||e.type==='LWPOLYLINE'||e.type==='ARC')),base:[0,0]};
+  const mi=itemsOf(model,pb).filter(i=>{
+    const xs=i.pts.map(q=>q[0]),ys=i.pts.map(q=>q[1]);
+    const cx=(Math.max.apply(null,xs)+Math.min.apply(null,xs))/2,cy=(Math.max.apply(null,ys)+Math.min.apply(null,ys))/2;
+    return !a.rows.some(r=>r.cell&&cx>=r.cell.x0&&cx<=r.cell.x1&&cy>=r.cell.y0&&cy<=r.cell.y1);
+  });
+  const byLayer={};for(const i of mi)byLayer[i.layer]=(byLayer[i.layer]||0)+plen(i.pts,i.closed);
+  for(const r of a.rows){
+    if(r.kind==='text'||!STRIPRE.test(r.desc+' '+(r.kind==='block'?r.code:'')))continue;
+    r.isLen=true;r.unitCode=u;r.unitName=unitName||'';r.unitKnown=!assumed;r.unitAssumed=assumed;
+    let units=0,how='';
+    if(r.kind==='block'){
+      const o=blockOwnLength(r.code,pb);
+      if(o){units=r.scales.reduce((s,k)=>s+o.len*k,0);how=o.how}
+      else how='nogeom';
+    }
+    if(!units){
+      // a strip or a cove is measured from the layer that carries it: the layer name has to
+      // contain the item's own word (STRIP / COVE). Anything looser pulls in walls and wiring.
+      const key=/COVE/i.test(r.desc)?/COVE/i:/STRIP/i;
+      let s=0;const used=[];
+      for(const [l,v] of Object.entries(byLayer))if(key.test(l)){s+=v;used.push(l)}
+      if(s>0){units=s;how='layer';r.lenLayer=used.join(' + ')}
+      else{const ls=Object.keys(byLayer).filter(l=>/STRIP|COVE/i.test(l));r.lenWhy=ls.length?'other':'nolayer';r.lenLayers=Object.keys(byLayer).join(', ')}
+    }
+
+    r.lenUnits=units;r.lenHow=how;r.lenM=units*f;
+  }
+  // rows whose legend symbol is plain linework still need a number: find a plan block whose
+  // name is built from the words of the row description (RAD LIGHT INDICATOR, for example)
+  const inst={};
+  for(const e of pb.blocks['*MODEL'].ents){
+    if(e.type!=='INSERT')continue;
+    const cd=e.codes||[];
+    const nm=(cd.find(c=>c[0]===2)||[])[1];
+    if(!nm||nm.charAt(0)==='*')continue;
+    const px=parseFloat((cd.find(c=>c[0]===10)||[0,0])[1]);
+    const py=parseFloat((cd.find(c=>c[0]===20)||[0,0])[1]);
+    if(cellList.some(c=>px>=c.x0&&px<=c.x1&&py>=c.y0&&py<=c.y1))continue;
+    inst[nm]=(inst[nm]||0)+1;
+  }
+  const words=st=>String(st).toUpperCase().split(/[^A-Z0-9]+/).filter(w=>w.length>=3);
+  for(const r of a.rows){
+    if(r.kind!=='none'||r.isLen)continue;
+    const dw=words(r.desc);
+    let best=null,bestLen=0;
+    for(const n of Object.keys(inst)){
+      const tw=words(n);if(!tw.length)continue;
+      if(!tw.every(t=>dw.some(w=>w===t||w.startsWith(t))))continue;
+      if(n.length>bestLen){best=n;bestLen=n.length}
+    }
+    if(best){r.namedBlock=best;r.count=inst[best];r.countShown=r.count;r.conf='med'}
+  }
+  return {unit:u,unitName,factor:f};
+}
+
+
+const LAYER_WIRE=/WIRE|HOMERUN|HOME\s*RUN|CABLE|CONDUIT|CIRCUIT|CKT|FEEDER|TRAY|TRUNK/i;
+const LAYER_SHEET=/LEGEND|TITLE|SHEET|FRAME|KEYPLAN|KEY\s*PLAN|TEXT|SCALE|ADDRESS|BORDER|VIEWPORT|DIM/i;
+function hexRGB(h){const m=/^#?([0-9a-f]{6})$/i.exec(h||'');if(!m)return [0,0,0];const n=parseInt(m[1],16);return [(n>>16)&255,(n>>8)&255,n&255]}
+// length measurement: every layer x resolved colour, in metres. Measurement only.
+function measureLayers(text,a){
+  const u=insUnits(text);const known=u!==null&&UNIT_F[u]!==undefined&&UNIT_F[u]<=1000&&UNIT_F[u]>=0.001;
+  const f=known?UNIT_F[u]:0.001;
+  const unitName=({0:'unitless',1:'in',2:'ft',3:'mile',4:'mm',5:'cm',6:'m',7:'km',8:'microin',9:'mil',10:'yd'})[u]||'';
+  const pb=parseBlocks(text);
+  const items=itemsOf({name:'*MODEL',base:[0,0],ents:pb.blocks['*MODEL'].ents},pb);
+  const cs=(a&&a.rows?a.rows:[]).map(r=>r.cell).filter(Boolean);
+  const L=cs.length?{x0:Math.min.apply(null,cs.map(c=>c.x0)),x1:Math.max.apply(null,cs.map(c=>c.x1)),y0:Math.min.apply(null,cs.map(c=>c.y0)),y1:Math.max.apply(null,cs.map(c=>c.y1))}:null;
+  // visually equal colours share one group (distance in RGB below 24)
+  const reps=[];
+  const canon=hex=>{const c=hexRGB(hex);for(const r of reps){const d=Math.hypot(c[0]-r.c[0],c[1]-r.c[1],c[2]-r.c[2]);if(d<24)return r.hex}reps.push({hex:hex,c:c});return hex};
+  const G={};let legendLen=0;
+  for(const it of items){
+    if(it.text||it.fill)continue;
+    const len=plen(it.pts,it.closed);if(!(len>0))continue;
+    const xs=it.pts.map(p=>p[0]),ys=it.pts.map(p=>p[1]);
+    const cx=(Math.max.apply(null,xs)+Math.min.apply(null,xs))/2,cy=(Math.max.apply(null,ys)+Math.min.apply(null,ys))/2;
+    if(L&&cx>=L.x0&&cx<=L.x1&&cy>=L.y0&&cy<=L.y1){legendLen+=len;continue}
+    const col=canon(it.col||'#251f21');
+    const k=it.layer+'\u0001'+col;
+    const o=G[k]=G[k]||{layer:it.layer,col:col,len:0,n:0};
+    o.len+=len;o.n++;
+  }
+  const groups=Object.values(G).map(o=>({layer:o.layer,col:o.col,n:o.n,units:o.len,lenM:o.len*f,
+    kind:LAYER_WIRE.test(o.layer)?'wire':(LAYER_SHEET.test(o.layer)?'sheet':'other')}));
+  groups.sort((x,y)=>y.units-x.units);
+  // colours shared by more than one layer
+  const byCol={};for(const g of groups){(byCol[g.col]=byCol[g.col]||new Set()).add(g.layer)}
+  for(const g of groups)g.shared=byCol[g.col].size>1?Array.from(byCol[g.col]).length:0;
+  return {groups:groups,unit:u,unitName:unitName,unitKnown:known,factor:f,legendM:legendLen*f};
+}
+
+
+
+// overlap test: lay every straight piece on its carrier line and take the union of the pieces
+function dupCheck(list,f){
+  const groups={};let raw=0,exact=0;const seen={};
+  for(const o of list){
+    const P=o.it.pts,n=P.length,m=o.it.closed?n:n-1;
+    const sig=P.map(p=>Math.round(p[0])+','+Math.round(p[1])).join(';');
+    const rsig=P.slice().reverse().map(p=>Math.round(p[0])+','+Math.round(p[1])).join(';');
+    if(seen[sig]||seen[rsig])exact++;else seen[sig]=1;
+    for(let i=0;i<m;i++){
+      const a=P[i],b=P[(i+1)%n];const dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy);if(!(L>0))continue;
+      raw+=L;
+      let th=Math.atan2(dy,dx);if(th<0)th+=Math.PI;if(th>=Math.PI-1e-9)th=0;
+      const c=Math.cos(th),sn=Math.sin(th);
+      const off=-a[0]*sn+a[1]*c;
+      const k=Math.round(th*2000)+'|'+Math.round(off/1.5);
+      const t0=a[0]*c+a[1]*sn,t1=b[0]*c+b[1]*sn;
+      (groups[k]=groups[k]||[]).push(t0<t1?[t0,t1]:[t1,t0]);
+    }
+  }
+  let union=0;
+  for(const k in groups){
+    const A=groups[k].sort((x,y)=>x[0]-y[0]);let cs=A[0][0],ce=A[0][1];
+    for(let i=1;i<A.length;i++){if(A[i][0]<=ce+0.5){if(A[i][1]>ce)ce=A[i][1]}else{union+=ce-cs;cs=A[i][0];ce=A[i][1]}}
+    union+=ce-cs;
+  }
+  const dupU=raw-union;
+  return {rawM:raw*f,dedupM:union*f,dupM:dupU*f,exactEntities:exact,found:dupU*f>0.05||exact>0};
+}
+// several copies of the same plan laid side by side: split by empty gaps, then test for translated twins
+function copyCheck(list,f){
+  if(list.length<20)return {found:false,parts:[]};
+  const xs0=Math.min.apply(null,list.map(o=>o.b.x0)),xs1=Math.max.apply(null,list.map(o=>o.b.x1));
+  const ys0=Math.min.apply(null,list.map(o=>o.b.y0)),ys1=Math.max.apply(null,list.map(o=>o.b.y1));
+  const W=xs1-xs0,H=ys1-ys0;
+  const splitAxis=(arr,lo,hi,key0,key1)=>{
+    const A=arr.slice().sort((p,q)=>p.b[key0]-q.b[key0]);const parts=[[A[0]]];let reach=A[0].b[key1];
+    for(let i=1;i<A.length;i++){if(A[i].b[key0]-reach>(hi-lo)*0.18){parts.push([A[i]])}else parts[parts.length-1].push(A[i]);if(A[i].b[key1]>reach)reach=A[i].b[key1]}
+    return parts;
+  };
+  let parts=splitAxis(list,xs0,xs1,'x0','x1');
+  if(parts.length===1)parts=splitAxis(list,ys0,ys1,'y0','y1');
+  if(parts.length<2)return {found:false,parts:[]};
+  const info=parts.map(pa=>({n:pa.length,lenM:pa.reduce((s,o)=>s+o.len,0)*f,x0:Math.min.apply(null,pa.map(o=>o.b.x0)),y0:Math.min.apply(null,pa.map(o=>o.b.y0)),items:pa}));
+  // twin test: shift part k onto part 0 and count identical pieces
+  const keyOf=(o,dx,dy)=>o.it.pts.map(p=>Math.round((p[0]-dx)/5)+','+Math.round((p[1]-dy)/5)).join(';');
+  const base={};for(const o of info[0].items)base[keyOf(o,info[0].x0,info[0].y0)]=1;
+  const twin=info.slice(1).map(pt=>{let hit=0;for(const o of pt.items)if(base[keyOf(o,pt.x0,pt.y0)])hit++;return hit/pt.items.length});
+  return {found:true,parts:info.map(p=>({n:p.n,lenM:p.lenM})),twinShare:twin,looksLikeCopies:twin.some(t=>t>=0.5)};
+}
+
+const CONDUIT_RE=/CONDUIT|\bPIPES?\b|TRUNK|TRAY|مواسير|ماسورة|ماسوره|صواني|صينية/i;
+// Colour-from-legend rule, summed over every conduit row:
+// find EVERY legend row labelled with conduit wording, read the colour of the line sample next to
+// each label, measure each resolved colour once, and add them into one total.
+function measureConduit(text,a){
+  const pb=parseBlocks(text);
+  const ents=pb.blocks['*MODEL'].ents;
+  const items=itemsOf({name:'*MODEL',base:[0,0],ents:ents},pb).filter(i=>!i.text&&!i.fill&&i.pts.length>=2);
+  const U=resolveUnits(text,items);const u=U.unit,known=U.unitKnown,f=U.f,unitName=U.unitName;
+  const clean=t=>String(t||'').replace(/\\[Ff][^;]*;/g,'').replace(/\\[HWQTCApx][^;]*;/g,'').replace(/\\P/g,' ').replace(/[{}]/g,'').replace(/\s+/g,' ').trim();
+  const T=[];
+  for(const e of ents){
+    if(e.type!=='TEXT'&&e.type!=='MTEXT')continue;
+    const cd=e.codes;let tx=g(cd,1,'');if(e.type==='MTEXT'){const parts=cd.filter(c=>c[0]===3).map(c=>c[1]).join('');tx=parts+tx}
+    tx=clean(tx);if(!tx)continue;
+    T.push({t:tx,x:gn(cd,10,0),y:gn(cd,20,0),h:gn(cd,40,0)||gn(cd,43,0)||0,layer:String(g(cd,8,'')).trim()});
+  }
+  const bx=it=>{const xs=it.pts.map(p=>p[0]),ys=it.pts.map(p=>p[1]);const x0=Math.min.apply(null,xs),x1=Math.max.apply(null,xs),y0=Math.min.apply(null,ys),y1=Math.max.apply(null,ys);return {x0:x0,x1:x1,y0:y0,y1:y1,cx:(x0+x1)/2,cy:(y0+y1)/2}};
+  const B=items.map(it=>({it:it,b:bx(it),len:plen(it.pts,it.closed)}));
+  const heads=T.filter(t=>/LEGEND/i.test(t.t)&&t.t.length<=40);
+  const labels=T.filter(t=>CONDUIT_RE.test(t.t)&&t.t.length<=60);
+  let legRect=null,anchor=null;
+  if(heads.length){
+    anchor=heads[0];
+    const near=T.filter(t=>Math.abs(t.x-anchor.x)<=3500&&t.y<=anchor.y+1&&t.y>=anchor.y-30000);
+    const xs=near.map(t=>t.x),ys=near.map(t=>t.y);
+    const hh=near.map(t=>t.h).filter(v=>v>0).sort((a,b)=>a-b);const hm=hh.length?hh[Math.floor(hh.length/2)]:100;
+    legRect={x0:Math.min.apply(null,xs)-Math.max(2500,hm*30),x1:Math.max.apply(null,xs)+hm*2,y0:Math.min.apply(null,ys)-hm*6,y1:anchor.y+hm*6};
+  }
+  // legend columns: many texts sharing one x, stacked over a long run of y. A legend can be a
+  // tall column whose header sits at the top and whose rows run far below it.
+  const cols={};
+  for(const t of T){if(t.t.length<4)continue;const k=Math.round(t.x/250);(cols[k]=cols[k]||[]).push(t)}
+  const regions=[];
+  if(legRect)regions.push(legRect);
+  for(const k in cols){
+    const a=cols[k];if(a.length<6)continue;
+    if(!a.some(t=>/LEGEND|SYMBOL|DESCRIPTION|KEY/i.test(t.t)))continue;
+    const ys=a.map(t=>t.y);const y0=Math.min.apply(null,ys),y1=Math.max.apply(null,ys);
+    if(y1-y0<3000)continue;
+    const cx=a.map(t=>t.x).sort((p,q)=>p-q)[Math.floor(a.length/2)];
+    regions.push({x0:cx-4000,x1:cx+6000,y0:y0-400,y1:y1+400,col:true});
+  }
+  const colX=[];for(const k in cols){if(cols[k].length>=6)colX.push({x:Number(k)*250,n:cols[k].length})}
+  const inColumn=x=>colX.some(c=>Math.abs(x-c.x)<=600);
+  const inAny=(x,y)=>regions.some(r=>x>=r.x0&&x<=r.x1&&y>=r.y0&&y<=r.y1);
+  const inLeg=b=>legRect&&b.cx>=legRect.x0&&b.cx<=legRect.x1&&b.cy>=legRect.y0&&b.cy<=legRect.y1;
+  const inLegT=t=>inAny(t.x,t.y)&&(legRect?true:false);
+  const reps=[];
+  const canon=hex=>{const c=hexRGB(hex);for(const r of reps){if(Math.hypot(c[0]-r.c[0],c[1]-r.c[1],c[2]-r.c[2])<24)return r.hex}reps.push({hex:hex,c:c});return hex};
+  for(const it of items)canon(it.col||'#251f21');
+  const aciOf=hex=>{for(let n=1;n<=255;n++){if(aci(n)===hex)return n}return null};
+  const swatchSet=new Set();
+  const cand=labels.filter(inLegT);
+  const rows=[];
+  for(const L of cand){
+    const h=L.h||Math.max(1,(legRect?(legRect.y1-legRect.y0):1000)/200);
+    let best=null;
+    for(const o of B){
+      if(o.b.x1>L.x+h*2)continue;
+      if(L.x-o.b.x1>h*120)continue;
+      if(Math.abs(o.b.cy-L.y)>h*1.6)continue;
+      if(o.len<=0)continue;
+      const gap=L.x-o.b.x1;
+      if(!best||gap<best.gap)best={o:o,gap:gap};
+    }
+    if(!best)continue;
+    swatchSet.add(best.o);
+    rows.push({label:L.t,x:L.x,y:L.y,sample:best.o,col:canon(best.o.it.col||'#251f21'),sampleLayer:best.o.it.layer,sampleLen:best.o.len});
+  }
+  const byCol={};const order=[];
+  for(const r of rows){
+    if(!byCol[r.col]){byCol[r.col]={col:r.col,labels:[],sample:r.sample,sampleLayer:r.sampleLayer,sampleLen:r.sampleLen};order.push(r.col)}
+    byCol[r.col].labels.push(r.label);
+  }
+  const out=[];
+  for(const key of order){
+    const g0=byCol[key];
+    const r={col:key,aci:aciOf(key),labels:g0.labels.slice(),label:g0.labels.join(' / '),sampleLayer:g0.sampleLayer,sampleLen:g0.sampleLen*f,sampleLenUnits:g0.sampleLen};
+    const smp=g0.sample;
+    let tot=0,n=0;const byLayer={};const mine=[];
+    for(const o of B){
+      if(canon(o.it.col||'#251f21')!==key)continue;
+      if(o===smp)continue;
+      if(swatchSet.has(o))continue;
+      tot+=o.len;n++;mine.push(o);
+      const l=byLayer[o.it.layer]=byLayer[o.it.layer]||{n:0,units:0};l.n++;l.units+=o.len;
+    }
+    r.entities=n;r.units=tot;r.lenM=tot*f;
+    r.layers=Object.entries(byLayer).map(([layer,v])=>({layer:layer,n:v.n,lenM:v.units*f})).sort((x,y)=>y.lenM-x.lenM);
+    r.shared=r.layers.length>1;
+    const onLayer={};
+    for(const o of B){if(o.it.layer!==g0.sampleLayer||inLeg(o.b))continue;const c=canon(o.it.col||'#251f21');const v=onLayer[c]=onLayer[c]||{n:0,units:0};v.n++;v.units+=o.len}
+    r.sampleLayerColours=Object.entries(onLayer).map(([c,v])=>({col:c,n:v.n,lenM:v.units*f})).sort((x,y)=>y.lenM-x.lenM);
+    r.layerMixed=r.sampleLayerColours.length>1;
+    r.dup=dupCheck(mine,f);
+    r.copies=copyCheck(mine,f);
+    r._items=mine;
+    out.push(r);
+  }
+  const all=[];for(const r of out)for(const o of r._items)all.push(o);
+  const total={colours:out.length,lenM:out.reduce((s,r)=>s+r.lenM,0),entities:out.reduce((s,r)=>s+r.entities,0),rawM:out.reduce((s,r)=>s+(r.dup?r.dup.rawM:r.lenM),0),exactEntities:out.reduce((s,r)=>s+(r.dup?r.dup.exactEntities:0),0),shared:out.some(r=>r.shared),mixed:out.some(r=>r.layerMixed)};
+  total.dedupM=out.reduce((s,r)=>s+(r.dup?r.dup.dedupM:r.lenM),0);
+  total.dupM=total.rawM-total.dedupM;
+  total.dupFound=out.some(r=>r.dup&&r.dup.found);
+  total.copies=copyCheck(all,f);
+  for(const r of out)delete r._items;
+  const cmp={};
+  for(const o of B){
+    if(inLeg(o.b))continue;
+    const c=canon(o.it.col||'#251f21');
+    const e=cmp[c]=cmp[c]||{col:c,n:0,units:0,layers:{}};
+    e.n++;e.units+=o.len;const l=e.layers[o.it.layer]=e.layers[o.it.layer]||{n:0,units:0};l.n++;l.units+=o.len;
+  }
+  const compare=Object.values(cmp).filter(e=>Object.keys(e.layers).length>1).map(e=>({col:e.col,n:e.n,lenM:e.units*f,layers:Object.entries(e.layers).map(([layer,v])=>({layer:layer,n:v.n,lenM:v.units*f})).sort((x,y)=>y.lenM-x.lenM)})).sort((x,y)=>y.lenM-x.lenM);
+  const rowOut=rows.map(r=>{const o=out.find(x=>x.col===r.col);return {label:r.label,col:r.col,aci:aciOf(r.col),entities:o?o.entities:0,lenM:o?o.lenM:0,sharedLabels:byCol[r.col].labels.length>1}});
+  return {found:out,rows:rowOut,total:total,compare:compare,legRect:legRect,unit:u,unitName:unitName,unitKnown:known,unitNote:U.note,factor:f,legendFound:!!legRect,labelsSeen:labels.length};
+}
+
+// Every layer with drawn geometry, its entity count and total drawn length, longest first.
+// This is the mode where the user names the layer himself: no colour logic at all.
+function measureLayerTotals(text){
+  const pb=parseBlocks(text);
+  const items=itemsOf({name:'*MODEL',base:[0,0],ents:pb.blocks['*MODEL'].ents},pb).filter(i=>!i.text&&!i.fill&&i.pts.length>=2);
+  const U=resolveUnits(text,items);const f=U.f;
+  const per={};
+  for(const it of items){
+    const L=String(it.layer||'').trim()||'(no layer)';
+    const e=per[L]=per[L]||{name:L,n:0,units:0,cols:{}};
+    e.n++;const len=plen(it.pts,it.closed);e.units+=len;e.cols[it.col||'#251f21']=1;
+  }
+  const layers=Object.values(per).map(e=>({name:e.name,n:e.n,lenM:e.units*f,colours:Object.keys(e.cols).length})).sort((a,b)=>b.lenM-a.lenM);
+  // Gamal's rule: every layer whose name contains CONDUIT (any prefix, any spelling) adds up into
+  // one number. Trays and busduct stay a separate group he can add or leave out.
+  const group=(re)=>{
+    const g=layers.filter(l=>re.test(l.name));
+    const names={};g.forEach(l=>names[l.name]=1);
+    const mine=items.filter(it=>names[String(it.layer||'').trim()]);
+    let raw=0;const segs={};const seen={};let exact=0;
+    for(const o of mine){
+      const P=o.pts;const sig=P.map(p=>Math.round(p[0])+','+Math.round(p[1])).join(';');if(seen[sig])exact++;else seen[sig]=1;
+      for(let i=0;i<P.length-1;i++){const a=P[i],b=P[i+1];const dx=b[0]-a[0],dy=b[1]-a[1];const L=Math.hypot(dx,dy);if(!(L>0))continue;raw+=L;
+        let th=Math.atan2(dy,dx);if(th<0)th+=Math.PI;if(th>=Math.PI-1e-9)th=0;const c=Math.cos(th),sn=Math.sin(th);const off=-a[0]*sn+a[1]*c;
+        const k=Math.round(th*2000)+'|'+Math.round(off/1.5);const t0=a[0]*c+a[1]*sn,t1=b[0]*c+b[1]*sn;(segs[k]=segs[k]||[]).push(t0<t1?[t0,t1]:[t1,t0]);}
+    }
+    let union=0;for(const k in segs){const A=segs[k].sort((x,y)=>x[0]-y[0]);let cs=A[0][0],ce=A[0][1];for(let i=1;i<A.length;i++){if(A[i][0]<=ce+0.5){if(A[i][1]>ce)ce=A[i][1]}else{union+=ce-cs;cs=A[i][0];ce=A[i][1]}}union+=ce-cs;}
+    const zero=g.filter(l=>l.lenM<=0).map(l=>l.name);
+    return {layers:g,zero:zero,totalM:g.reduce((s,l)=>s+l.lenM,0),entities:g.reduce((s,l)=>s+l.n,0),rawM:raw*f,dedupM:union*f,dupM:(raw-union)*f,exactDup:exact,found:g.length>0};
+  };
+  const conduit=group(/CONDUIT|COUNDUIT/i);
+  const tray=group(/TRAY|BUS\s*DUCT|BUSDUCT|TRUNK/i);
+  return {layers:layers,conduit:conduit,tray:tray,unit:U.unit,unitKnown:U.unitKnown,unitName:U.unitName,unitNote:U.note,diagM:U.diagM};
+}
+
+
+// Unit resolution with a sanity check: a header can say inches while the drawing is drawn in
+// millimetres (it happens on real files). If the declared unit makes the sheet absurdly large,
+// read it as millimetres and say so.
+function textMedianH(text){
+  const pb=parseBlocks(text);const def=pb.blocks['*MODEL'];if(!def)return null;
+  const hs=[];
+  for(const e of def.ents){if(e.type!=='TEXT'&&e.type!=='MTEXT')continue;const h=gn(e.codes,40,NaN);if(isFinite(h)&&h>0)hs.push(h);}
+  if(!hs.length)return null;hs.sort((a,b)=>a-b);return hs[Math.floor(hs.length/2)];
+}
+
+function resolveUnits(text,items){
+  const u=insUnits(text);const known=u!==null&&UNIT_F[u]!==undefined&&UNIT_F[u]<=1000&&UNIT_F[u]>=0.001;
+  const name=({0:'unitless',1:'in',2:'ft',3:'mile',4:'mm',5:'cm',6:'m',7:'km',8:'microin',9:'mil',10:'yd'})[u]||'';
+  let xs0=Infinity,xs1=-Infinity,ys0=Infinity,ys1=-Infinity;
+  for(const it of items){for(const p of it.pts){if(p[0]<xs0)xs0=p[0];if(p[0]>xs1)xs1=p[0];if(p[1]<ys0)ys0=p[1];if(p[1]>ys1)ys1=p[1]}}
+  const diag=(isFinite(xs0)&&isFinite(ys0))?Math.hypot(xs1-xs0,ys1-ys0):0;
+  let f=known?UNIT_F[u]:0.001;let note='';
+  const hm=textMedianH(text);
+  let tu=null;
+  if(hm!==null){ if(hm>=20&&hm<=2000)tu='mm'; else if(hm>=0.03&&hm<5)tu='m'; }
+  if(tu){
+    const want=tu==='m'?1:0.001;
+    if(!known){f=want;note='No usable unit in the file header. Text height says '+(tu==='m'?'metres':'millimetres')+' ('+hm+' units).';}
+    else if(Math.abs(want-f)>1e-12){f=want;note='The file header says '+name+', but the text height ('+hm+' units) says '+(tu==='m'?'metres':'millimetres')+'. Read as '+(tu==='m'?'metres':'millimetres')+'.';}
+    else if(tu==='m'){note='Header says '+name+' and the text height agrees ('+hm+' units). Read as metres.';}
+  }
+  if(diag>0&&!tu){
+    if(diag*f>1500&&diag*0.001<1500){note='The file header says '+(name||'unknown')+', but at that unit the sheet would be '+(diag*f/1000).toFixed(0)+' km across. Read as millimetres ('+(diag*0.001).toFixed(0)+' m across).';f=0.001;}
+    else if(!known){note='No usable unit in the file header. Read as millimetres ('+(diag*0.001).toFixed(0)+' m across).';}
+  }
+  return {f:f,unit:u,unitName:name,unitKnown:known,note:note,diagM:diag*f};
+}
+
+
+// Which kind of plan is this? Gamal's eight disciplines. Sheet title text first, legend heading
+// second, layer names as a cross-check. A sheet can carry more than one discipline; say so.
+const PLAN_TYPES=[
+  {k:'lighting',ar:'إنارة',en:'LIGHTING',re:/LIGHTING|LUMINAIRE|LIGHT FIXTURE/i},
+  {k:'power',ar:'قوى وبريز',en:'POWER & SOCKET',re:/POWER|PANEL BOARD|BUSDUCT|BUS DUCT|MDB|SMDB|DISTRIBUTION BOARD|SOCKET|RECEPTACLE|POWER OUTLET/i},
+  {k:'fire',ar:'حريق',en:'FIRE ALARM',re:/FIRE|SMOKE DETECT|HEAT DETECT/i},
+  {k:'sound',ar:'صوت / PAVA',en:'PUBLIC ADDRESS',re:/PUBLIC ADDRESS|VOICE ALARM|PAVA|SOUND SYSTEM|SPEAKER|LOUDSPEAKER/i},
+  {k:'data',ar:'داتا وتليفون',en:'DATA & TELEPHONE',re:/DATA|TELEPHONE|TELEPHONY|VOICE DATA|NETWORK|STRUCTURED CABLING/i},
+  {k:'access',ar:'ACCESS CONTROL',en:'ACCESS CONTROL',re:/ACCESS CONTROL|CARD READER|DOOR ACCESS|INTERCOM/i},
+  {k:'cctv',ar:'كاميرات',en:'CCTV',re:/CCTV|CAMERA|SURVEILLANCE/i},
+  {k:'earthing',ar:'إيرثنج ومانعة صواعق',en:'EARTHING & LIGHTNING',re:/EARTHING|GROUNDING|LIGHTNING PROTECTION|EARTH BAR|EARTH PIT|LIGHTNING/i}
+];
+function detectPlanType(text){
+  const pb=parseBlocks(text);
+  const ents=pb.blocks['*MODEL']?pb.blocks['*MODEL'].ents:[];
+  const T=[];
+  for(const e of ents){
+    if(e.type!=='TEXT'&&e.type!=='MTEXT')continue;
+    const cd=e.codes;let tx=g(cd,1,'');if(e.type==='MTEXT'){const parts=cd.filter(c=>c[0]===3).map(c=>c[1]).join('');tx=parts+tx}
+    tx=String(tx||'').replace(/\\[Ff][^;]*;/g,'').replace(/\\[HWQTCApx][^;]*;/g,'').replace(/\\P/g,' ').replace(/[{}]/g,'').replace(/\s+/g,' ').trim();
+    if(tx)T.push({t:tx,layer:String(g(cd,8,'')).trim()});
+  }
+  const score={};const why={};const sig={};
+  const bump=(k,pts,reason,kind)=>{score[k]=(score[k]||0)+pts;(why[k]=why[k]||[]).push(reason);if(!sig[k]||pts>sig[k].pts)sig[k]={pts:pts,kind:kind}};
+  const isTitle=t=>/TITLE|SHEET|AR-SHEET-NAME|TITLE BLOCK/i.test(t.layer);
+  for(const t of T){
+    const isLeg=/LEGEND/i.test(t.t);
+    const titleish=isTitle(t)||/LAYOUT|LEGEND|SCHEDULE/i.test(t.t);
+    if(!titleish)continue;
+    for(const ty of PLAN_TYPES){
+      if(ty.re.test(t.t))bump(ty.k,isLeg?2:3,(isLeg?'legend heading':'sheet text')+': "'+t.t.slice(0,60)+'"',isLeg?'legend':'title');
+    }
+  }
+  for(const name of Object.keys(pb.layers)){
+    for(const ty of PLAN_TYPES){if(ty.re.test(name))bump(ty.k,1,'layer: '+name,'layer')}
+  }
+  const cands=Object.keys(score).map(k=>({k:k,ar:(PLAN_TYPES.find(t=>t.k===k)||{}).ar,en:(PLAN_TYPES.find(t=>t.k===k)||{}).en,score:score[k],signal:(sig[k]||{}).kind,reasons:why[k]})).sort((a,b)=>b.score-a.score);
+  if(!cands.length)return {type:null,label:'مش واضح',confidence:'none',candidates:[],multi:[],note:'مفيش أي إشارة في العنوان أو اللجند أو أسماء الطبقات'};
+  const top=cands[0];const second=cands[1];
+  const multi=(second&&second.score>=Math.max(2,top.score*0.6))?[top,second]:[];
+  const confidence=top.score>=5?'عالية':(top.score>=3?'متوسطة':'ضعيفة');
+  return {type:top.k,label:top.ar,score:top.score,signal:top.signal,confidence:confidence,reasons:top.reasons.slice(0,4),candidates:cands.slice(0,4),multi:multi.map(m=>({k:m.k,ar:m.ar,score:m.score})),ambiguous:!!multi.length,note:(top.reasons[0]||'')};
+}
+// Ceiling type from the drawing's own evidence. Two answers only, or "unclear" - never a guess.
+function detectCeiling(text){
+  const pb=parseBlocks(text);
+  const STRONG=[/GYPSUM/i,/FALSE[-_ ]?CEIL/i,/SUSPENDED/i,/CEILING[-_ ]?MOUNTED/i,/DROP[-_ ]?CEIL/i,/ACOUSTIC[-_ ]?CEIL/i,/CEILING[-_ ]?HANGER/i,/CEILING[-_ ]?SYSTEM/i];
+  const NAMEONLY=[/(^|[^A-Z])CEIL(ING)?([^A-Z]|$)/i,/RECESSED/i];
+  const WEAK=[/RCP/i,/WALL[-_ ]?ABOVE/i,/TILE/i];
+  const STRONG_TXT=[/GYPSUM/i,/FALSE[-_ ]?CEIL/i,/SUSPENDED/i,/CEILING[-_ ]?MOUNTED/i,/DROP[-_ ]?CEIL/i,/ACOUSTIC[-_ ]?CEIL/i,/CEILING[-_ ]?HANGER/i,/CEILING[-_ ]?SYSTEM/i,/(^|[^A-Z])CEIL(ING)?([^A-Z]|$)/i];
+  const CONCRETE=[/BEAM/i,/COL(UMN)?/i,/SLAB/i,/CONCRETE/i,/STRUCTUR/i];
+  const ev=[];let sd=0,wd=0,c=0;
+  const names=[];
+  for(const n of Object.keys(pb.layers))names.push({v:n,kind:'layer'});
+  for(const n of Object.keys(pb.blocks))if(n!=='*MODEL'&&!/^\*/.test(n))names.push({v:n,kind:'block'});
+  for(const n of names){
+    let hit=null;
+    for(const re of STRONG){if(re.test(n.v)){hit='strong';break}}
+    if(!hit)for(const re of NAMEONLY){if(re.test(n.v)){hit='name';break}}
+    if(!hit)for(const re of WEAK){if(re.test(n.v)){hit='weak';break}}
+    if(hit){ev.push({what:n.kind+': '+n.v,side:'dropped'});if(hit==='strong')sd++;else wd++}
+    for(const re of CONCRETE){if(re.test(n.v)){ev.push({what:n.kind+': '+n.v,side:'concrete'});c++;break}}
+  }
+  const ents=pb.blocks['*MODEL']?pb.blocks['*MODEL'].ents:[];
+  const seen={};
+  for(const e of ents){
+    if(e.type!=='TEXT'&&e.type!=='MTEXT')continue;
+    const cd=e.codes;let tx=g(cd,1,'');if(e.type==='MTEXT'){const parts=cd.filter(x=>x[0]===3).map(x=>x[1]).join('');tx=parts+tx}
+    tx=String(tx||'').replace(/\\[Ff][^;]*;/g,'').replace(/\\[HWQTCApx][^;]*;/g,'').replace(/\\P/g,' ').replace(/[{}]/g,'').replace(/\s+/g,' ').trim();
+    if(!tx||tx.length>90)continue;
+    for(const re of STRONG_TXT){if(re.test(tx)&&!seen[tx]){seen[tx]=1;ev.push({what:'text: "'+tx.slice(0,60)+'"',side:'dropped'});sd++;break}}
+  }
+  const uniq=[];const k2={};
+  for(const e of ev){if(!k2[e.what]){k2[e.what]=1;uniq.push(e)}}
+  const d=sd+wd;
+  let answer,why;
+  if(sd>0){answer='dropped';why='فيه دليل واضح على سقف ساقط ('+sd+' إشارة)';}
+  else if(d>0&&c===0){answer='dropped';why='فيه إشارة سقف ساقط ('+d+') ومفيش أي إشارة خرسانة';}
+  else if(d>0&&c>0){answer='unclear';why='فيه أسماء فيها CEILING ('+d+') بس مفيش دليل على سقف ساقط، وفيه '+c+' إشارة خرسانة. مش هخمن';}
+  else if(c>0){answer='concrete';why='مفيش أي إشارة سقف ساقط، فيه إشارات خرسانة بس ('+c+')';}
+  else {answer='unclear';why='الرسمة مفيهاش دليل كفاية، مش هخمن';}
+  return {answer:answer,label:answer==='dropped'?'سقف ساقط':(answer==='concrete'?'خرسانة بس':'مش واضح'),why:why,evidence:uniq.slice(0,14),counts:{dropped:d,strong:sd,weak:wd,concrete:c}};
+}
+
+const A64='0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-_';
+function packShapes(text,names){
+  const pb=parseBlocks(text);const out={};
+  for(const n of names){
+    let svg=null;try{svg=thumbSVG(n,pb)}catch(e){svg=null}
+    if(!svg)continue;
+    const vb=(svg.match(/viewBox="([^"]+)"/)||[])[1];
+    if(!vb)continue;
+    const vx0=vb.split(/\s+/).map(Number);const vx=vx0[0],vs=vx0[2];
+    const q=v=>Math.max(0,Math.min(63,Math.round((v-vx)/vs*63)));
+    const paths=[];const texts=[];
+    const re=/<path d="([^"]*)"([^>]*)>/g;let m;
+    while((m=re.exec(svg))){
+      const d=m[1],attr=m[2];
+      const nums=(d.match(/-?\d+(?:\.\d+)?/g)||[]).map(Number);
+      const fill=(attr.match(/fill="([^"]*)"/)||[])[1]||'none';
+      const stroke=(attr.match(/stroke="([^"]*)"/)||[])[1]||'';
+      const closed=/Z/.test(d);
+      let s='';
+      for(let i=0;i+1<nums.length;i+=2)s+=A64[q(nums[i])]+A64[q(nums[i+1])];
+      paths.push([fill==='none'?'':fill,stroke,closed?1:0,s]);
+    }
+    const rt=/<text x="([^"]+)" y="([^"]+)" font-size="([^"]+)" fill="([^"]*)"[^>]*>([^<]*)<\/text>/g;
+    while((m=rt.exec(svg))){
+      texts.push([q(+m[1]),q(+m[2]),Math.max(1,Math.round(+m[3]/vs*63)),m[4],m[5].replace(/&amp;/g,'&').replace(/&lt;/g,'<')]);
+    }
+    if(paths.length||texts.length)out[n]={p:paths,t:texts};
+  }
+  return out;
+}
+
+</script>
+<script>
+// Builders for the takeoff export. Everything runs in the page: no server.
+// PDF: hand-written PDF 1.4 with vector shapes. XLSX: store-only zip with PNG thumbs.
+
+const enc = (s) => new TextEncoder().encode(s);
+
+// ---------- tiny zip (store, no compression) ----------
+const CRC_TABLE = (() => {
+    const t = new Uint32Array(256);
+    for (let i = 0; i < 256; i++) {
+        let c = i;
+        for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1;
+        t[i] = c >>> 0;
+    }
+    return t;
+})();
+const crc32 = (buf) => {
+    let c = 0xFFFFFFFF;
+    for (let i = 0; i < buf.length; i++) c = CRC_TABLE[(c ^ buf[i]) & 0xFF] ^ (c >>> 8);
+    return (c ^ 0xFFFFFFFF) >>> 0;
+};
+function zipStore(files) {
+    const chunks = [];
+    const central = [];
+    let offset = 0;
+    for (const f of files) {
+        const name = enc(f.name);
+        const data = f.data instanceof Uint8Array ? f.data : enc(String(f.data));
+        const crc = crc32(data);
+        const local = new Uint8Array(30 + name.length);
+        const dv = new DataView(local.buffer);
+        dv.setUint32(0, 0x04034b50, true);
+        dv.setUint16(4, 20, true);
+        dv.setUint16(6, 0x0800, true);
+        dv.setUint16(8, 0, true);
+        dv.setUint16(10, 0, true);
+        dv.setUint16(12, 0, true);
+        dv.setUint32(14, crc, true);
+        dv.setUint32(18, data.length, true);
+        dv.setUint32(22, data.length, true);
+        dv.setUint16(26, name.length, true);
+        dv.setUint16(28, 0, true);
+        local.set(name, 30);
+        chunks.push(local, data);
+        const cd = new Uint8Array(46 + name.length);
+        const dv2 = new DataView(cd.buffer);
+        dv2.setUint32(0, 0x02014b50, true);
+        dv2.setUint16(4, 20, true);
+        dv2.setUint16(6, 20, true);
+        dv2.setUint16(8, 0x0800, true);
+        dv2.setUint16(10, 0, true);
+        dv2.setUint16(12, 0, true);
+        dv2.setUint16(14, 0, true);
+        dv2.setUint32(16, crc, true);
+        dv2.setUint32(20, data.length, true);
+        dv2.setUint32(24, data.length, true);
+        dv2.setUint16(28, name.length, true);
+        dv2.setUint16(30, 0, true);
+        dv2.setUint16(32, 0, true);
+        dv2.setUint16(34, 0, true);
+        dv2.setUint16(36, 0, true);
+        dv2.setUint32(38, 0, true);
+        dv2.setUint32(42, offset, true);
+        cd.set(name, 46);
+        central.push(cd);
+        offset += local.length + data.length;
+    }
+    let cdSize = 0;
+    for (const c of central) cdSize += c.length;
+    const end = new Uint8Array(22);
+    const dv3 = new DataView(end.buffer);
+    dv3.setUint32(0, 0x06054b50, true);
+    dv3.setUint16(8, files.length, true);
+    dv3.setUint16(10, files.length, true);
+    dv3.setUint32(12, cdSize, true);
+    dv3.setUint32(16, offset, true);
+    const all = [...chunks, ...central, end];
+    let total = 0;
+    for (const c of all) total += c.length;
+    const out = new Uint8Array(total);
+    let p = 0;
+    for (const c of all) { out.set(c, p); p += c.length; }
+    return out;
+}
+
+// ---------- shape parsing (our own SVG markup) ----------
+function parseSvg(svg) {
+    if (!svg) return null;
+    const vb = (svg.match(/viewBox="([^"]+)"/) || [])[1];
+    if (!vb) return null;
+    const [vx, vy, vs] = vb.split(/\s+/).map(Number);
+    const paths = [];
+    const re = /<path d="([^"]*)"([^>]*)>/g;
+    let m;
+    while ((m = re.exec(svg))) {
+        const nums = (m[1].match(/-?\d+(?:\.\d+)?/g) || []).map(Number);
+        const pts = [];
+        for (let i = 0; i + 1 < nums.length; i += 2) pts.push([nums[i], nums[i + 1]]);
+        const fill = (m[2].match(/fill="([^"]*)"/) || [])[1] || 'none';
+        const stroke = (m[2].match(/stroke="([^"]*)"/) || [])[1] || '';
+        paths.push({ pts, closed: /Z/.test(m[1]), fill, stroke });
+    }
+    const texts = [];
+    const rt = /<text x="([^"]+)" y="([^"]+)" font-size="([^"]+)" fill="([^"]*)"[^>]*>([^<]*)<\/text>/g;
+    while ((m = rt.exec(svg))) texts.push({ x: +m[1], y: +m[2], h: +m[3], fill: m[4], t: m[5] });
+    return { vx, vy, vs, paths, texts };
+}
+
+// ---------- pdf ----------
+const pdfEsc = (s) => String(s).replace(/\\/g, '\\\\').replace(/\(/g, '\\(').replace(/\)/g, '\\)');
+const hex2rgb = (hex) => {
+    const h = (hex || '').replace('#', '');
+    if (h.length !== 6) return [0, 0, 0];
+    return [parseInt(h.slice(0, 2), 16) / 255, parseInt(h.slice(2, 4), 16) / 255, parseInt(h.slice(4, 6), 16) / 255];
+};
+const HELV_W = (ch) => {
+    if ('ijlI.,:;\'|!'.includes(ch)) return 0.28;
+    if ('fr t'.includes(ch)) return 0.33;
+    if ('mwMW'.includes(ch)) return 0.83;
+    if (ch === ' ') return 0.28;
+    if ('ABCDEFGHJKLMNOPQRSTUVXYZ'.includes(ch)) return 0.66;
+    if ('0123456789'.includes(ch)) return 0.556;
+    return 0.5;
+};
+const textW = (s, size) => {
+    let w = 0;
+    for (const ch of s) w += HELV_W(ch) * size;
+    return w;
+};
+const wrap = (s, size, width) => {
+    const words = String(s).split(/\s+/).filter(Boolean);
+    const lines = [];
+    let cur = '';
+    for (const w of words) {
+        const t = cur ? cur + ' ' + w : w;
+        if (textW(t, size) <= width || !cur) cur = t;
+        else { lines.push(cur); cur = w; }
+    }
+    if (cur) lines.push(cur);
+    return lines;
+};
+
+function buildPdf({ rows, title, layers, conduit, ticked, pipes }) {
+    const W = 842, H = 595, M = 36;
+    const colCode = M, colDesc = M + 108, colShape = M + 108 + 452, colCount = W - M - 56;
+    const descW = 440;
+    const pages = [];
+    let ops = [];
+    let y = 0;
+    const FS = 7.6, LH = 9.6;
+    const header = () => {
+        ops.push(`BT /F1 13 Tf 1 0 0 1 ${M} ${H - M - 14} Tm (${pdfEsc(title)}) Tj ET`);
+        ops.push(`BT /F1 7 Tf 1 0 0 1 ${M} ${H - M - 26} Tm (${pdfEsc(rows.length + ' legend rows - shapes from the drawing - lengths in metres')}) Tj ET`);
+        const hy = H - M - 44;
+        ops.push('0.6 w 0.6 0.6 0.6 RG');
+        ops.push(`${M} ${hy - 2} m ${W - M} ${hy - 2} l S`);
+        ops.push('0 0 0 rg');
+        ops.push(`BT /F1 7 Tf 1 0 0 1 ${colCode} ${hy + 3} Tm (CODE) Tj ET`);
+        ops.push(`BT /F1 7 Tf 1 0 0 1 ${colDesc} ${hy + 3} Tm (DESCRIPTION) Tj ET`);
+        ops.push(`BT /F1 7 Tf 1 0 0 1 ${colShape + 8} ${hy + 3} Tm (SHAPE) Tj ET`);
+        ops.push(`BT /F1 7 Tf 1 0 0 1 ${colCount} ${hy + 3} Tm (COUNT) Tj ET`);
+        y = hy - 10;
+    };
+    const newPage = () => { if (ops.length) pages.push(ops.join('\n')); ops = []; header(); };
+    header();
+    for (const r of rows) {
+        const desc = String(r.desc || '');
+        const lines = wrap(desc, FS, descW);
+        const shape = r.svg ? parseSvg(r.svg) : null;
+        const boxH = 34;
+        const rowH = Math.max(boxH + 8, lines.length * LH + 8);
+        if (y - rowH < M) newPage();
+        const top = y;
+        // code
+        ops.push('0 0 0 rg');
+        ops.push(`BT /F1 7.6 Tf 1 0 0 1 ${colCode} ${top - 11} Tm (${pdfEsc(String(r.code || ''))}) Tj ET`);
+        // description
+        lines.forEach((ln, i) => {
+            ops.push(`BT /F1 ${FS} Tf 1 0 0 1 ${colDesc} ${top - 11 - i * LH} Tm (${pdfEsc(ln)}) Tj ET`);
+        });
+        // count
+        ops.push(`BT /F1 8 Tf 1 0 0 1 ${colCount + 40 - textW(String(r.count), 8)} ${top - 11} Tm (${pdfEsc(String(r.count))}) Tj ET`);
+        // shape
+        if (shape) {
+            const s = boxH / (shape.vs || 1);
+            const ox = colShape + 8, oy = top - 4 - boxH;
+            const tx = (x) => ox + (x - shape.vx) * s;
+            const ty = (yy) => oy + (shape.vy + shape.vs - yy) * s;
+            for (const p of shape.paths) {
+                if (p.pts.length < 2) continue;
+                const seg = p.pts.map((pt, i) => `${tx(pt[0]).toFixed(2)} ${ty(pt[1]).toFixed(2)} ${i === 0 ? 'm' : 'l'}`).join(' ');
+                if (p.fill && p.fill !== 'none') {
+                    const [cr, cg, cb] = hex2rgb(p.fill);
+                    ops.push(`${cr.toFixed(3)} ${cg.toFixed(3)} ${cb.toFixed(3)} rg`);
+                    ops.push(`${seg}${p.closed ? ' h' : ''} f`);
+                }
+                const [sr, sg, sb] = hex2rgb(p.stroke || '#251f21');
+                ops.push('0.7 w');
+                ops.push(`${sr.toFixed(3)} ${sg.toFixed(3)} ${sb.toFixed(3)} RG`);
+                ops.push(`${seg}${p.closed ? ' h' : ''} S`);
+            }
+            for (const t of shape.texts) {
+                const size = Math.max(3, Math.min(9, t.h * s));
+                const [cr, cg, cb] = hex2rgb(t.fill || '#251f21');
+                ops.push(`${cr.toFixed(3)} ${cg.toFixed(3)} ${cb.toFixed(3)} rg`);
+                ops.push(`BT /F1 ${size.toFixed(1)} Tf 1 0 0 1 ${tx(t.x).toFixed(2)} ${ty(t.y).toFixed(2)} Tm (${pdfEsc(t.t)}) Tj ET`);
+                ops.push('0 0 0 rg');
+            }
+        }
+        // separator
+        ops.push('0.85 0.85 0.85 RG 0.5 w');
+        ops.push(`${M} ${(top - rowH + 2).toFixed(2)} m ${W - M} ${(top - rowH + 2).toFixed(2)} l S`);
+        y -= rowH;
+    }
+    // total
+    if (y - 24 < M) newPage();
+    const total = rows.reduce((a, r) => a + (typeof r.count === 'number' ? r.count : 0), 0);
+    ops.push('0 0 0 rg 0.8 w');
+    ops.push(`${M} ${y - 2} m ${W - M} ${y - 2} l S`);
+    ops.push(`BT /F1 9 Tf 1 0 0 1 ${colCode} ${y - 16} Tm (TOTAL) Tj ET`);
+    ops.push(`BT /F1 9 Tf 1 0 0 1 ${colCount + 40 - textW(String(total), 9)} ${y - 16} Tm (${pdfEsc(String(total))}) Tj ET`);
+    y -= 26;
+    if (pipes && pipes.conduit) {
+        const C = pipes.conduit, T = pipes.tray;
+        const out = [];
+        out.push({ b: true, t: 'TOTAL CONDUIT (from layer names)' });
+        out.push({ b: true, t: (C.found ? C.totalM.toFixed(2) : '0.00') + ' m   (' + C.layers.length + ' layer' + (C.layers.length === 1 ? '' : 's') + ' with CONDUIT in the name, ' + C.entities + ' entities, unit ' + pipes.unitName + ')' });
+        for (const l of C.layers) out.push({ t: '   ' + l.name + ': ' + l.n + ' entities, ' + l.lenM.toFixed(2) + ' m' });
+        if (C.found && (C.dupM > 0.005 || C.exactDup)) out.push({ t: 'WARNING: overlapping lines on conduit layers. Raw ' + C.rawM.toFixed(2) + ' m, without overlaps ' + C.dedupM.toFixed(2) + ' m (difference ' + C.dupM.toFixed(2) + ' m).' });
+        if (!C.found) out.push({ t: 'No layer name on this sheet contains CONDUIT, so this figure is zero.' });
+        if (pipes.manual && pipes.manual.names.length) out.push({ t: 'Typed layer names "' + pipes.manual.query + '": ' + pipes.manual.names.join(' + ') + ' = ' + pipes.manual.total.toFixed(2) + ' m' });
+        if (T && T.found) out.push({ t: 'NOT INCLUDED - trays / busduct: ' + T.layers.map(l => l.name + ' ' + l.lenM.toFixed(2) + ' m').join(' | ') + ' (separate group)' });
+        out.push({ t: 'Measurement only. No formula or allowance applied.' });
+        if (y - out.length * 11 - 20 < M) { pages.push(ops.join('\n')); ops = []; y = H - M - 20; }
+        for (const o of out) {
+            ops.push('0 0 0 rg');
+            ops.push(`BT /F1 ${o.b ? 9 : 7.6} Tf 1 0 0 1 ${M} ${y} Tm (${pdfEsc(o.t)}) Tj ET`);
+            y -= o.b ? 13 : 10.5;
+        }
+        y -= 14;
+    }
+    if (ticked && ticked.layers && ticked.layers.length) {
+        const out = [];
+        out.push({ b: true, t: 'SELECTED LAYERS: TOTAL' });
+        out.push({ b: true, t: ticked.total.toFixed(2) + ' m   (' + ticked.layers.length + ' layer' + (ticked.layers.length === 1 ? '' : 's') + ', ' + ticked.entities + ' entities, unit ' + ticked.unitName + ')' });
+        for (const l of ticked.layers) out.push({ t: '   ' + l.name + ': ' + l.n + ' entities, ' + l.lenM.toFixed(2) + ' m' });
+        out.push({ t: 'Measurement only. No formula or allowance applied.' });
+        if (y - out.length * 11 - 20 < M) { pages.push(ops.join('\n')); ops = []; y = H - M - 20; }
+        for (const o of out) {
+            ops.push('0 0 0 rg');
+            ops.push(`BT /F1 ${o.b ? 9 : 7.6} Tf 1 0 0 1 ${M} ${y} Tm (${pdfEsc(o.t)}) Tj ET`);
+            y -= o.b ? 13 : 10.5;
+        }
+        y -= 14;
+    }
+    if (conduit && conduit.found && conduit.found.length) {
+        const T = conduit.total || { lenM: 0, colours: 0, entities: 0, rawM: 0, dedupM: 0, dupM: 0, exactEntities: 0 };
+        const out = [];
+        out.push({ b: true, t: 'PVC CONDUIT FROM LEGEND COLOUR: TOTAL' });
+        out.push({ b: true, t: 'Combined length: ' + T.lenM.toFixed(2) + ' m  (' + T.colours + ' colour' + (T.colours === 1 ? '' : 's') + ', ' + T.entities + ' entities, legend samples excluded, unit ' + (conduit.unitKnown ? conduit.unitName : 'assumed mm') + ')' });
+        for (const r of conduit.rows || []) out.push({ t: '   ' + r.label + '  ' + r.col + (r.aci ? ' (ACI ' + r.aci + ')' : '') + '  ' + r.entities + ' entities  ' + r.lenM.toFixed(2) + ' m' + (r.sharedLabels ? '  (same colour as another row, counted once)' : '') });
+        for (const r of conduit.found) {
+            for (const l of r.layers) out.push({ t: '   layer ' + l.layer + ': ' + l.n + ' entities, ' + l.lenM.toFixed(2) + ' m' });
+            out.push({ t: r.shared ? 'WARNING: ' + r.col + ' is used on more than one layer, its figure includes other geometry.' : r.col + ' is used on one layer only.' });
+        }
+        if (T.dupFound) out.push({ t: 'WARNING: overlapping lines. Raw total ' + T.rawM.toFixed(2) + ' m, without overlaps ' + T.dedupM.toFixed(2) + ' m (difference ' + T.dupM.toFixed(2) + ' m).' });
+        if (T.copies && T.copies.found) out.push({ t: 'WARNING: conduit splits into ' + T.copies.parts.length + ' separate groups: ' + T.copies.parts.map(p => p.lenM.toFixed(2) + ' m').join(' + ') + (T.copies.looksLikeCopies ? ' (looks like repeated copies).' : '.') });
+        out.push({ t: 'Measurement only. No formula or allowance applied.' });
+        if (y - out.length * 11 - 20 < M) { pages.push(ops.join('\n')); ops = []; y = H - M - 20; }
+        for (const o of out) {
+            ops.push('0 0 0 rg');
+            ops.push(`BT /F1 ${o.b ? 9 : 7.6} Tf 1 0 0 1 ${M} ${y} Tm (${pdfEsc(o.t)}) Tj ET`);
+            y -= o.b ? 13 : 10.5;
+        }
+        y -= 14;
+    }
+    if (layers && layers.groups && layers.groups.length) {
+        const LH2 = 11;
+        const colL = M, colC = M + 250, colN = M + 330, colM = W - M - 56;
+        const head2 = () => {
+            ops.push('0 0 0 rg');
+            ops.push(`BT /F1 11 Tf 1 0 0 1 ${M} ${y} Tm (LENGTHS BY LAYER AND COLOUR) Tj ET`);
+            ops.push(`BT /F1 7 Tf 1 0 0 1 ${M} ${y - 11} Tm (${pdfEsc('Measured drawn length in metres. Measurement only: no formula or allowance applied. Legend copy excluded. Unit: ' + (layers.unitName || 'assumed mm'))}) Tj ET`);
+            y -= 24;
+            ops.push('0.6 w 0.6 0.6 0.6 RG');
+            ops.push(`${M} ${y - 2} m ${W - M} ${y - 2} l S`);
+            ops.push('0 0 0 rg');
+            ops.push(`BT /F1 7 Tf 1 0 0 1 ${colL} ${y + 3} Tm (LAYER) Tj ET`);
+            ops.push(`BT /F1 7 Tf 1 0 0 1 ${colC} ${y + 3} Tm (COLOUR) Tj ET`);
+            ops.push(`BT /F1 7 Tf 1 0 0 1 ${colN} ${y + 3} Tm (NOTE) Tj ET`);
+            ops.push(`BT /F1 7 Tf 1 0 0 1 ${colM} ${y + 3} Tm (LENGTH m) Tj ET`);
+            y -= 12;
+        };
+        if (y - 120 < M) { pages.push(ops.join('\n')); ops = []; y = H - M - 20; }
+        head2();
+        let sum2 = 0;
+        for (const g of layers.groups) {
+            if (y - LH2 - 6 < M) { pages.push(ops.join('\n')); ops = []; y = H - M - 20; head2(); }
+            const note = (g.kind === 'wire' ? 'wiring-looking layer name' : g.kind === 'sheet' ? 'sheet / legend / text' : 'symbols or base drawing') + (g.shared ? '; colour shared with ' + (g.shared - 1) + ' other layer(s)' : '');
+            const [cr, cg, cb] = hex2rgb(g.col);
+            ops.push(`${cr.toFixed(3)} ${cg.toFixed(3)} ${cb.toFixed(3)} rg`);
+            ops.push(`${colC} ${(y - 8).toFixed(2)} 10 8 re f`);
+            ops.push('0 0 0 rg');
+            ops.push(`BT /F1 7.6 Tf 1 0 0 1 ${colL} ${y - 7} Tm (${pdfEsc(String(g.layer))}) Tj ET`);
+            ops.push(`BT /F1 7 Tf 1 0 0 1 ${colC + 14} ${y - 7} Tm (${pdfEsc(g.col)}) Tj ET`);
+            ops.push(`BT /F1 7 Tf 1 0 0 1 ${colN} ${y - 7} Tm (${pdfEsc(note)}) Tj ET`);
+            const t = g.lenM.toFixed(2);
+            ops.push(`BT /F1 8 Tf 1 0 0 1 ${colM + 48 - textW(t, 8)} ${y - 7} Tm (${pdfEsc(t)}) Tj ET`);
+            ops.push('0.9 0.9 0.9 RG 0.4 w');
+            ops.push(`${M} ${(y - 10).toFixed(2)} m ${W - M} ${(y - 10).toFixed(2)} l S`);
+            y -= LH2 + 2;
+            sum2 += g.lenM;
+        }
+    }
+    pages.push(ops.join('\n'));
+
+    // assemble
+    const objs = [];
+    const nPages = pages.length;
+    const kids = [];
+    const firstPageObj = 3;
+    for (let i = 0; i < nPages; i++) kids.push(`${firstPageObj + i * 2} 0 R`);
+    objs.push(`<< /Type /Catalog /Pages 2 0 R >>`);
+    objs.push(`<< /Type /Pages /Kids [${kids.join(' ')}] /Count ${nPages} >>`);
+    for (let i = 0; i < nPages; i++) {
+        const pageObj = firstPageObj + i * 2;
+        const contentObj = pageObj + 1;
+        objs.push(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /Font << /F1 ${3 + nPages * 2} 0 R >> >> /Contents ${contentObj} 0 R >>`);
+        const content = pages[i];
+        objs.push(`<< /Length ${enc(content).length} >>\nstream\n${content}\nendstream`);
+    }
+    objs.push(`<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>`);
+
+    let out = '%PDF-1.4\n';
+    const offsets = [];
+    objs.forEach((o, i) => {
+        offsets.push(enc(out).length);
+        out += `${i + 1} 0 obj\n${o}\nendobj\n`;
+    });
+    const xrefPos = enc(out).length;
+    out += `xref\n0 ${objs.length + 1}\n0000000000 65535 f \n`;
+    for (const off of offsets) out += `${String(off).padStart(10, '0')} 00000 n \n`;
+    out += `trailer\n<< /Size ${objs.length + 1} /Root 1 0 R >>\nstartxref\n${xrefPos}\n%%EOF\n`;
+    return enc(out);
+}
+
+// ---------- xlsx ----------
+const esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+function svgToPng(svg, size = 96) {
+    return new Promise((resolve) => {
+        try {
+            const img = new Image();
+            const blob = new Blob([svg], { type: 'image/svg+xml;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            img.onload = () => {
+                try {
+                    const c = document.createElement('canvas');
+                    c.width = size; c.height = size;
+                    const ctx = c.getContext('2d');
+                    ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, size, size);
+                    ctx.drawImage(img, 0, 0, size, size);
+                    const data = c.toDataURL('image/png');
+                    URL.revokeObjectURL(url);
+                    const b64 = data.split(',')[1];
+                    const bin = atob(b64);
+                    const arr = new Uint8Array(bin.length);
+                    for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+                    resolve(arr);
+                } catch (e) { URL.revokeObjectURL(url); resolve(null); }
+            };
+            img.onerror = () => { URL.revokeObjectURL(url); resolve(null); };
+            img.src = url;
+        } catch (e) { resolve(null); }
+    });
+}
+
+async function buildXlsx({ rows, title, layers, conduit, ticked, pipes }) {
+    const media = [];
+    const rowXml = [];
+    let r = 1;
+    rowXml.push(`<row r="1" ht="22" customHeight="1"><c r="A1" t="inlineStr" s="1"><is><t>Code</t></is></c><c r="B1" t="inlineStr" s="1"><is><t>Description</t></is></c><c r="C1" t="inlineStr" s="1"><is><t>Shape</t></is></c><c r="D1" t="inlineStr" s="1"><is><t>Count</t></is></c></row>`);
+    const draws = [];
+    let imgIdx = 0;
+    for (const row of rows) {
+        r++;
+        const desc = String(row.desc || '');
+        const h = Math.max(48, Math.min(170, 15 * (Math.floor(desc.length / 46) + 1)));
+        const count = typeof row.count === 'number' ? `<c r="D${r}" s="2"><v>${row.count}</v></c>` : `<c r="D${r}" t="inlineStr" s="2"><is><t>${esc(row.count)}</t></is></c>`;
+        rowXml.push(`<row r="${r}" ht="${h}" customHeight="1"><c r="A${r}" t="inlineStr" s="2"><is><t>${esc(row.code)}</t></is></c><c r="B${r}" t="inlineStr" s="2"><is><t>${esc(desc)}</t></is></c><c r="C${r}" s="2"/>${count}</row>`);
+        if (row.svg) {
+            const png = await svgToPng(row.svg, 96);
+            if (png) {
+                imgIdx++;
+                media.push({ name: `xl/media/image${imgIdx}.png`, data: png });
+                draws.push(`<twoCellAnchor editAs="oneCell"><from><col>2</col><colOff>28575</colOff><row>${r - 1}</row><rowOff>28575</rowOff></from><to><col>2</col><colOff>561975</colOff><row>${r - 1}</row><rowOff>561975</rowOff></to><pic><nvPicPr><cNvPr id="${imgIdx}" name="Picture ${imgIdx}"/><cNvPicPr/></nvPicPr><blipFill><a:blip xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" r:embed="rId${imgIdx}"/><a:stretch><a:fillRect/></a:stretch></blipFill><spPr><a:prstGeom prst="rect"/></spPr></pic><clientData/></twoCellAnchor>`);
+            }
+        }
+    }
+    const total = rows.reduce((a, x) => a + (typeof x.count === 'number' ? x.count : 0), 0);
+    r++;
+    rowXml.push(`<row r="${r}"><c r="A${r}" t="inlineStr" s="3"><is><t>Total</t></is></c><c r="D${r}" s="3"><v>${total}</v></c></row>`);
+
+    const sheet = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols><col min="1" max="1" width="22" customWidth="1"/><col min="2" max="2" width="66" customWidth="1"/><col min="3" max="3" width="9" customWidth="1"/><col min="4" max="4" width="12" customWidth="1"/></cols><sheetData>${rowXml.join('')}</sheetData>${imgIdx ? '<drawing r:id="rId1"/>' : ''}<pageMargins left="0.3" right="0.3" top="0.4" bottom="0.4" header="0.2" footer="0.2"/><pageSetup orientation="landscape" fitToWidth="1" fitToHeight="0"/></worksheet>`;
+    const styles = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="3"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFDDEBF7"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border><left/><right/><top/><bottom style="thin"><color rgb="FFD0D0D0"/></bottom><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="4"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"><alignment horizontal="center" vertical="center"/></xf><xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyAlignment="1" applyBorder="1"><alignment vertical="center" wrapText="1"/></xf><xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyFont="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
+    const hasC = !!(conduit && conduit.found && conduit.found.length);
+    const hasL = !!((layers && layers.groups && layers.groups.length) || hasC || (ticked && ticked.layers && ticked.layers.length) || (pipes && pipes.conduit && pipes.conduit.found));
+    let sheet2 = '';
+    if (hasL) {
+        const rx = [];
+        rx.push(`<row r="1" ht="22" customHeight="1"><c r="A1" t="inlineStr" s="1"><is><t>Layer</t></is></c><c r="B1" t="inlineStr" s="1"><is><t>Colour</t></is></c><c r="C1" t="inlineStr" s="1"><is><t>Note</t></is></c><c r="D1" t="inlineStr" s="1"><is><t>Entities</t></is></c><c r="E1" t="inlineStr" s="1"><is><t>Length (m)</t></is></c></row>`);
+        let rr = 1, tl = 0;
+        const cx = (a, b, c, d, e) => `<row r="${rr}"><c r="A${rr}" t="inlineStr" s="2"><is><t>${esc(a)}</t></is></c><c r="B${rr}" t="inlineStr" s="2"><is><t>${esc(b)}</t></is></c><c r="C${rr}" t="inlineStr" s="2"><is><t>${esc(c)}</t></is></c>${d === '' ? '' : `<c r="D${rr}" s="2"><v>${d}</v></c>`}${e === '' ? '' : `<c r="E${rr}" s="2"><v>${e}</v></c>`}</row>`;
+        if (pipes && pipes.conduit) {
+            const C = pipes.conduit, TT2 = pipes.tray;
+            rr++; rx.push(cx('TOTAL CONDUIT', '', 'every layer with CONDUIT in its name, summed; unit ' + pipes.unitName, C.entities, (C.found ? C.totalM : 0).toFixed(3)));
+            for (const l of C.layers) { rr++; rx.push(cx('  conduit layer: ' + l.name, '', 'layer name contains CONDUIT', l.n, l.lenM.toFixed(3))); }
+            if (C.found && (C.dupM > 0.005 || C.exactDup)) { rr++; rx.push(cx('  overlaps', '', 'raw ' + C.rawM.toFixed(2) + ' m; without overlaps ' + C.dedupM.toFixed(2) + ' m', C.exactDup, C.dupM.toFixed(3))); }
+            if (TT2 && TT2.found) { rr++; rx.push(cx('  trays/busduct (NOT included)', '', TT2.layers.map(l => l.name).join(' | '), TT2.entities, TT2.totalM.toFixed(3))); }
+            rr++; rx.push(cx('', '', '', '', ''));
+        }
+        if (ticked && ticked.layers && ticked.layers.length) {
+            rr++; rx.push(cx('SELECTED LAYERS TOTAL', '', 'layers ticked by the user; unit ' + ticked.unitName, ticked.entities, ticked.total.toFixed(3)));
+            for (const l of ticked.layers) { rr++; rx.push(cx('  layer: ' + l.name, '', 'ticked layer', l.n, l.lenM.toFixed(3))); }
+            rr++; rx.push(cx('', '', 'Measurement only. No formula or allowance applied.', '', ''));
+            rr++; rx.push(cx('', '', '', '', ''));
+        }
+        if (hasC) {
+            const TT = conduit.total || { lenM: 0, colours: 0, entities: 0, rawM: 0, dedupM: 0, dupM: 0, exactEntities: 0 };
+            rr++; rx.push(cx('PVC CONDUIT TOTAL', '', 'All conduit legend rows summed, each colour once; ' + TT.colours + ' colours; unit ' + (conduit.unitKnown ? conduit.unitName : 'assumed mm') + '; legend samples excluded', TT.entities, TT.lenM.toFixed(3)));
+            if (TT.dupFound) { rr++; rx.push(cx('  overlaps', '', 'raw ' + TT.rawM.toFixed(2) + ' m; without overlaps ' + TT.dedupM.toFixed(2) + ' m', TT.exactEntities, TT.dupM.toFixed(3))); }
+            for (const r of conduit.rows || []) { rr++; rx.push(cx('  row: ' + r.label, r.col, 'legend row, own swatch' + (r.sharedLabels ? '; same colour as another row, counted once' : ''), r.entities, r.lenM.toFixed(3))); }
+            for (const r of conduit.found) {
+                rr++; rx.push(cx('  colour ' + r.col, r.col, 'sample layer: ' + r.sampleLayer + (r.shared ? '; COLOUR SHARED across layers' : '; one layer only'), r.entities, r.lenM.toFixed(3)));
+                for (const l of r.layers) { rr++; rx.push(cx('  layer: ' + l.layer, r.col, r.shared ? 'colour shared with other layers' : 'only layer with this colour', l.n, l.lenM.toFixed(3))); }
+                if (r.dup && r.dup.found) { rr++; rx.push(cx('  overlaps', '', 'raw ' + r.dup.rawM.toFixed(2) + ' m; without overlaps ' + r.dup.dedupM.toFixed(2) + ' m', r.dup.exactEntities, r.dup.dupM.toFixed(3))); }
+                if (r.copies && r.copies.found) { rr++; rx.push(cx('  separate groups', '', r.copies.parts.map(p => p.lenM.toFixed(2) + ' m').join(' + ') + (r.copies.looksLikeCopies ? ' (looks like copies)' : ''), r.copies.parts.length, '')); }
+            }
+            rr++; rx.push(cx('', '', 'Measurement only. No formula or allowance applied.', '', ''));
+            rr++; rx.push(cx('', '', '', '', ''));
+        }
+        for (const g of (layers && layers.groups ? layers.groups : [])) {
+            rr++; tl += g.lenM;
+            const note = (g.kind === 'wire' ? 'wiring-looking layer name' : g.kind === 'sheet' ? 'sheet / legend / text' : 'symbols or base drawing') + (g.shared ? '; colour shared with ' + (g.shared - 1) + ' other layer(s)' : '');
+            rx.push(`<row r="${rr}"><c r="A${rr}" t="inlineStr" s="2"><is><t>${esc(g.layer)}</t></is></c><c r="B${rr}" t="inlineStr" s="2"><is><t>${esc(g.col)}</t></is></c><c r="C${rr}" t="inlineStr" s="2"><is><t>${esc(note)}</t></is></c><c r="D${rr}" s="2"><v>${g.n}</v></c><c r="E${rr}" s="2"><v>${g.lenM.toFixed(3)}</v></c></row>`);
+        }
+        rr += 2;
+        rx.push(`<row r="${rr}"><c r="A${rr}" t="inlineStr" s="2"><is><t>${esc('Measurement only. No formula or allowance applied. Legend copy excluded. Unit: ' + (layers.unitName || 'assumed mm') + '. Sum of all layers is not a conduit quantity.')}</t></is></c></row>`);
+        sheet2 = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols><col min="1" max="1" width="26" customWidth="1"/><col min="2" max="2" width="12" customWidth="1"/><col min="3" max="3" width="48" customWidth="1"/><col min="4" max="4" width="10" customWidth="1"/><col min="5" max="5" width="14" customWidth="1"/></cols><sheetData>${rx.join('')}</sheetData><pageMargins left="0.3" right="0.3" top="0.4" bottom="0.4" header="0.2" footer="0.2"/></worksheet>`;
+    }
+    const workbook = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="Takeoff" sheetId="1" r:id="rId1"/>${hasL ? '<sheet name="Lengths by layer" sheetId="2" r:id="rId3"/>' : ''}</sheets></workbook>`;
+    const wbRels = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>${hasL ? '<Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet2.xml"/>' : ''}</Relationships>`;
+    const sheetRels = imgIdx ? `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/drawing" Target="../drawings/drawing1.xml"/></Relationships>` : '';
+    const drawing = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><wsDr xmlns="http://schemas.openxmlformats.org/drawingml/2006/spreadsheetDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main">${draws.join('')}</wsDr>`;
+    const drawRels = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${media.map((m, i) => `<Relationship Id="rId${i + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="../media/image${i + 1}.png"/>`).join('')}</Relationships>`;
+    const ct = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="png" ContentType="image/png"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${hasL ? '<Override PartName="/xl/worksheets/sheet2.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>' : ''}${imgIdx ? '<Override PartName="/xl/drawings/drawing1.xml" ContentType="application/vnd.openxmlformats-officedocument.drawing+xml"/>' : ''}</Types>`;
+    const rels = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`;
+
+    const files = [
+        { name: '[Content_Types].xml', data: ct },
+        { name: '_rels/.rels', data: rels },
+        { name: 'xl/workbook.xml', data: workbook },
+        { name: 'xl/_rels/workbook.xml.rels', data: wbRels },
+        { name: 'xl/styles.xml', data: styles },
+        { name: 'xl/worksheets/sheet1.xml', data: sheet },
+    ];
+    if (hasL) files.push({ name: 'xl/worksheets/sheet2.xml', data: sheet2 });
+    if (imgIdx) {
+        files.push({ name: 'xl/worksheets/_rels/sheet1.xml.rels', data: sheetRels });
+        files.push({ name: 'xl/drawings/drawing1.xml', data: drawing });
+        files.push({ name: 'xl/drawings/_rels/drawing1.xml.rels', data: drawRels });
+        for (const m of media) files.push(m);
+    }
+    return zipStore(files);
+}
+
+</script>
+<script>
+/* Standalone takeoff tool: file:// friendly, no network. */
+const ACC = /SWITCH|DIMMER|CONTROL PANEL|PANEL BOARD|LOAD CENTER/i;
+const $ = (s) => document.querySelector(s);
+const hesc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+const fmtLen = (r) => {
+    if (!r.isLen) return '';
+    const m = r.lenM != null ? r.lenM : 0;
+    return m.toFixed(2) + ' m';
+};
+const noteText = (r) => {
+    if (r.dup) return 'نفس الرمز في صف تاني فوق. الرقم واحد للاتنين، واتحسب مرة واحدة في الإجمالي.';
+    if (r.noSym) return 'الصف ده في اللجند من غير رمز مرسوم، فمفيش حاجة أعدها. لو ليه رمز، ابعتهولي وأنا أظبطه.';
+    if (r.kind === 'none') return 'الرمز ده مش بلوك (مرسوم خطوط). مقدرتش أعده.';
+    if (r.note === 'shared') return 'الوصف ده مشترك بين أكتر من رمز. راجعه.';
+    if (r.note === 'nodesc') return 'الرمز في الجدول بس مفيش وصف قدامه.';
+    if (r.kind === 'text') return 'الرمز نص مكتوب. عدّيت النصوص المطابقة برّه الجدول.';
+    if (r.frame) return 'متكرر على إطار الرسم (' + r.frame.onBorder + ' من ' + r.frame.total + '). مش محسوب في الإجمالي.';
+    return '';
+};
+const unitNote = (r) => {
+    if (r.unitKnown) return 'وحدة الرسمة ' + (r.unitName || '') + '، اتحوّلت لمتر.';
+    return 'وحدة الرسمة مش مكتوبة، فافترضت إنها مم.';
+};
+const lenNote = (r) => {
+    if (!r.isLen) return '';
+    if (!r.lenUnits) return 'بيتحسب بالمتر. مفيش خط ستريب أو كوف مرسوم في الرسمة، فالطول صفر. ' + unitNote(r);
+    const how = r.lenHow === 'layer' ? 'مجموع خطوط الطبقة'
+        : r.lenHow === 'cell' ? 'الخطوط اللي شكلها زي رمز اللجند'
+        : r.lenHow === 'outline' ? 'طول الرمز × عدد النسخ'
+        : 'خطوط الرمز × عدد النسخ';
+    return 'بالمتر: ' + how + '. ' + unitNote(r);
+};
+
+const state = { rows: [], textRows: [], thumbs: {}, shapes: [], layers: null, conduit: null, layerTotals: null, ticked: null, planType: null, planChosen: null, manual: null, ceiling: null, form: null, sock: null, discipline: 'light', packed: {}, incl: {}, name: '', total: 0, acc: 0, main: 0, lenTotal: 0, pdf: null, xls: null, res: null };
+
+function setStatus(t) { $('#status').textContent = t || ''; }
+
+function save(bytes, name, mime) {
+    const blob = new Blob([bytes], { type: mime });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = name; a.rel = 'noopener';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 20000);
+    setStatus('اتحفظ: ' + name);
+}
+
+function compute() {
+    let total = 0, totalWithFrame = 0, acc = 0, main = 0, lenTotal = 0;
+    for (const r of state.rows) {
+        if (r.isLen) { if (r.lenM != null) lenTotal += r.lenM; continue; }
+        if (r.dup || r.count == null) continue;
+        const c = r.count, isFrame = !!r.frame;
+        totalWithFrame += c;
+        if (!isFrame || state.incl[r.code]) {
+            total += c;
+            if ((ACC.test(r.desc) && !/LUMINAIRE/i.test(r.desc)) || /^ARROW$/i.test(r.code)) acc += c; else main += c;
+        }
+    }
+    state.total = total; state.totalWithFrame = totalWithFrame; state.acc = acc; state.main = main; state.lenTotal = lenTotal;
+}
+
+function render() {
+    const tb = $('#tbody');
+    let rows=state.rows, sockNote='', sockTotal=null;
+    if(state.discipline==='socket' && state.rows.length){
+        const re=/SOCKET|OUTLET|RECEPTACLE|بريز/i;
+        const f=state.rows.filter(r=>re.test((r.code||'')+' '+(r.desc||'')));
+        if(f.length){
+            rows=f;
+            let t=0;
+            for(const r of f){if(r.isLen||r.dup||r.count==null)continue;if(r.frame&&!state.incl[r.code])continue;t+=r.count}
+            sockTotal=t;
+            sockNote='جدول المخارج: '+f.length+' صف من اللجند وصفه أو كوده فيه SOCKET/OUTLET/RECEPTACLE، ومجموعهم '+t+'.';
+        }else{
+            sockNote='مفيش صف في اللجند وصفه فيه SOCKET/OUTLET/RECEPTACLE، فالجداول بتعرض كل الرموز زي ما هي.';
+        }
+    }
+    const totalShown=(sockTotal===null)?state.total:sockTotal;
+    tb.innerHTML = rows.map((r, i) => {
+        const n = r.isLen ? lenNote(r) : noteText(r);
+        const off = !!r.frame && !state.incl[r.code];
+        const count = r.isLen ? hesc(fmtLen(r)) : hesc(String(r.count == null ? 0 : r.count));
+        const chk = r.frame ? '<label class="chk"><input type="checkbox" data-code="' + hesc(r.code) + '"' + (state.incl[r.code] ? ' checked' : '') + '> احسبهم في الإجمالي</label>' : '';
+        return '<tr class="' + (r.frame ? 'flag' : '') + '"><td class="code">' + hesc(r.code) + '</td>'
+            + '<td><div>' + (hesc(r.desc) || '&mdash;') + '</div>' + (n ? '<div class="note">' + hesc(n) + '</div>' : '') + chk + '</td>'
+            + '<td class="shape">' + (state.shapes[i] || '&mdash;') + '</td>'
+            + '<td class="num' + (off ? ' off' : '') + '">' + count + '</td></tr>';
+    }).join('') + '<tr class="tot"><td colspan="3">Total</td><td class="num">' + totalShown + '</td></tr>';
+    tb.querySelectorAll('input[type=checkbox]').forEach(cb => {
+        cb.addEventListener('change', (e) => {
+            state.incl[e.target.dataset.code] = e.target.checked;
+            compute(); render();
+            setStatus('الملف جاهز. اضغط نزّل إكسيل أو نزّل PDF.');
+            refresh();
+        });
+    });
+    const t2 = $('#tbody2');
+    if (state.textRows.length) {
+        $('#textwrap').style.display = '';
+        t2.innerHTML = state.textRows.map((r, j) => '<tr><td class="code">' + hesc(r.code) + '</td><td>' + hesc(r.desc) + '</td><td class="shape">' + (state.shapes[state.rows.length + j] || '&mdash;') + '</td><td class="num">' + (r.count == null ? 0 : r.count) + '</td></tr>').join('');
+    } else { $('#textwrap').style.display = 'none'; }
+    const bits = [];
+    if(sockNote) bits.push(sockNote);
+    if (state.lenTotal) bits.push('إجمالي الأطوال ' + state.lenTotal.toFixed(2) + ' m');
+    if (state.acc > 0) bits.push('منها أجهزة إنارة ' + state.main + ' ومفاتيح ولوحات وملحقات ' + state.acc);
+    if (state.rows.some(r => r.frame)) bits.push('رموز إطار الرسم مستبعدة، ولو حسبتها الإجمالي يبقى ' + state.totalWithFrame);
+    $('#facts').textContent = bits.join(' . ');
+}
+
+const KIND_AR = { wire: 'اسم الطبقة شكله مسار أسلاك', sheet: 'إطار أو ليجند أو نص', other: 'رموز أو رسم أساسي' };
+function renderLayers() {
+    const w = $('#lenwrap');
+    const L = state.layers;
+    if (!L || !L.groups.length) { w.style.display = 'none'; return; }
+    w.style.display = '';
+    $('#lenbody').innerHTML = L.groups.map(g => {
+        const note = KIND_AR[g.kind] + (g.shared ? ' . اللون ده مشترك مع ' + (g.shared - 1) + ' طبقة تانية' : '');
+        return '<tr class="' + (g.kind === 'wire' ? 'wirerow' : '') + '"><td class="code">' + hesc(g.layer) + '</td>'
+            + '<td class="clr"><span class="sw" style="background:' + hesc(g.col) + '"></span><span class="hx">' + hesc(g.col) + '</span></td>'
+            + '<td><div class="note" style="margin:0">' + hesc(note) + '</div></td>'
+            + '<td class="num">' + g.lenM.toFixed(2) + '</td></tr>';
+    }).join('');
+    $('#lennote').textContent = 'قياس بس: مفيش معادلة ولا نسبة هالك. وحدة الرسمة ' + (L.unitKnown ? L.unitName : 'مش مكتوبة، افترضت مم') + ' واتحوّلت لمتر. نسخة الليجند مش محسوبة. مجموع الطبقات كلها مش كمية مواسير، اختار الطبقات اللي تخص المواسير بنفسك.';
+}
+
+const fm = (v) => v.toFixed(2);
+function renderConduit() {
+    const w = $('#conduitwrap');
+    const C = state.conduit;
+    if (!C || !C.found.length) { w.style.display = 'none'; return; }
+    w.style.display = '';
+    const unit = C.unitKnown ? C.unitName : 'مش مكتوبة، افترضت مم';
+    const T = C.total;
+    const swatch = (c, px) => '<span class="sw" style="background:' + hesc(c) + ';' + (px ? 'width:' + px + 'px;height:' + px + 'px;border-radius:4px;vertical-align:-2px' : '') + '"></span>';
+    let h = '<div class="cd"><p class="lab">TOTAL FOR EVERY PVC CONDUIT ROW IN THE LEGEND (' + T.colours + ' colour' + (T.colours === 1 ? '' : 's') + ')</p>'
+        + '<div class="big">' + fm(T.lenM) + '<small>m</small></div>'
+        + '<p class="lab">' + T.entities + ' entities, drawn length, legend samples excluded. Unit: ' + hesc(unit) + '. Each colour counted once.</p>'
+        + '<table class="mini cmp"><thead><tr><th>Legend label</th><th>Colour</th><th class="n">Entities</th><th class="n">m</th></tr></thead><tbody>'
+        + C.rows.map(r => '<tr><td>' + hesc(r.label) + (r.sharedLabels ? ' <span style="color:#7a4a00">(same colour as another row, counted once)</span>' : '') + '</td><td>' + swatch(r.col) + ' ' + hesc(r.col) + (r.aci ? ' ACI ' + r.aci : '') + '</td><td class="n">' + r.entities + '</td><td class="n">' + fm(r.lenM) + '</td></tr>').join('')
+        + '</tbody></table>';
+    if (T.dupFound) h += '<div class="warn">فيه خطوط فوق بعض: الإجمالي الخام ' + fm(T.rawM) + ' m، وبعد شيل المتكرر ' + fm(T.dedupM) + ' m (الفرق ' + fm(T.dupM) + ' m' + (T.exactEntities ? '، و ' + T.exactEntities + ' عنصر مكرر بالظبط' : '') + '). مش بختار بينهم، انت تقرر.</div>';
+    else h += '<div class="ok">مفيش خطوط مرسومة فوق بعض.</div>';
+    if (T.copies && T.copies.found) h += '<div class="warn">المواسير منقسمة لـ ' + T.copies.parts.length + ' مجموعات بينها فراغ كبير: ' + T.copies.parts.map(p => fm(p.lenM) + ' m').join(' + ') + (T.copies.looksLikeCopies ? '. شكلها نسخ من نفس الرسمة جنب بعض، فالإجمالي ممكن يكون مضاعف.' : '. مش شبه بعض.') + '</div>';
+    else h += '<div class="ok">مفيش علامة إن الرسمة نسخ متكررة جنب بعض.</div>';
+    h += '</div>';
+    for (const r of C.found) {
+        h += '<div class="cd"><p class="lab">DETAIL: <b>' + hesc(r.label) + '</b></p>'
+            + '<div class="row">' + swatch(r.col) + '<span>' + hesc(r.col) + (r.aci ? ' (ACI ' + r.aci + ')' : '') + ' . sample on layer <b>' + hesc(r.sampleLayer) + '</b></span></div>'
+            + '<table class="mini"><thead><tr><th>Layer carrying this colour</th><th class="n">Entities</th><th class="n">m</th></tr></thead><tbody>'
+            + r.layers.map(l => '<tr><td>' + hesc(l.layer) + '</td><td class="n">' + l.n + '</td><td class="n">' + fm(l.lenM) + '</td></tr>').join('') + '</tbody></table>';
+        if (r.shared) h += '<div class="warn">تحذير: اللون ده مستخدم في أكتر من طبقة (' + r.layers.length + '). الرقم ده فيه حاجات تانية غير المواسير.</div>';
+        else h += '<div class="ok">اللون ده على طبقة واحدة بس في الرسمة، فالرقم نضيف من ناحية اللون.</div>';
+        if (r.layerMixed) h += '<div class="warn">تحذير: طبقة العينة فيها ألوان تانية كمان: ' + r.sampleLayerColours.map(c => c.col + ' (' + c.n + ')').join(', ') + '.</div>';
+        if (r.dup && r.dup.found) h += '<div class="warn">خطوط فوق بعض في اللون ده: خام ' + fm(r.dup.rawM) + ' m، بدون المتكرر ' + fm(r.dup.dedupM) + ' m.</div>';
+        h += '</div>';
+    }
+    h += (C.compare.length ? '<div class="cd"><p class="lab">For comparison: colours carried by more than one layer (plan, legend excluded)</p><table class="mini cmp"><thead><tr><th>Colour</th><th>Layers</th><th class="n">m</th></tr></thead><tbody>'
+        + C.compare.map(c => '<tr><td>' + swatch(c.col, 12) + ' ' + hesc(c.col) + '</td><td>' + c.layers.slice(0, 4).map(l => hesc(l.layer) + ' ' + fm(l.lenM)).join(' . ') + (c.layers.length > 4 ? ' . +' + (c.layers.length - 4) : '') + '</td><td class="n">' + fm(c.lenM) + '</td></tr>').join('')
+        + '</tbody></table></div>' : '')
+        + '<p class="facts">قياس بس: مفيش معادلة ولا نسبة هالك. الطول هو طول الخطوط المرسومة في المسقط.</p>';
+    $('#conduitbody').innerHTML = h;
+}
+
+const PLAN_AR={lighting:'إنارة',socket:'بريز / مقابس',fire:'حريق',sound:'صوت / PA',power:'قوى',other:'حاجة تانية'};
+function num(id){const el=$('#'+id);if(!el)return null;const v=(el.value||'').trim();if(!v)return null;const n=Number(v.replace(',','.'));return isFinite(n)?n:null}
+
+function renderCeiling(){
+    const w=$('#ceilwrap'); const C=state.ceiling;
+    if(!C){w.style.display='none';return}
+    w.style.display='';
+    $('#ceilanswer').textContent=C.label;
+    $('#ceilwhy').textContent=C.why||'';
+    $('#ceilevidence').innerHTML=C.evidence.length?('<ul class="cev">'+C.evidence.map(e=>'<li dir="ltr">'+hesc(e.what)+(e.side==='concrete'?' <b>(concrete)</b>':'')+'</li>').join('')+'</ul>'):'';
+}
+
+function renderForm(){
+    const w=$('#formwrap'); if(!w)return;
+    w.style.display='';
+    const meas=$('#f_meas');
+    if(meas&&!meas.value&&state.layerTotals&&state.layerTotals.conduit&&state.layerTotals.conduit.found){
+        // show 2 decimals but keep the full measured length for the maths
+        meas.value=state.layerTotals.conduit.totalM.toFixed(2);
+        meas.dataset.full=String(state.layerTotals.conduit.totalM);
+        meas.dataset.auto='1';
+        if(!meas.dataset.hooked){
+            meas.dataset.hooked='1';
+            meas.addEventListener('input',e=>{if(e.isTrusted)delete meas.dataset.full;});
+        }
+    }
+    const calc=()=>{
+        const ceil=num('f_ceil'),panel=num('f_panel'),sw=num('f_sw'),nsw=num('f_nsw'),ncirc=num('f_ncirc'),waste=num('f_waste'),measV=num('f_meas');
+        const out=$('#calcbox'),tot=$('#f_total');
+        if(ceil===null||panel===null||ncirc===null||measV===null){
+            tot.value='';out.innerHTML='<span style="color:#6b7a8c">اكتب السقف والبانل وعدد الدواير وطول المواسير عشان يتحسب.</span>';return;
+        }
+        const a=ncirc*(ceil-panel);
+        // measured: use the drawing's full precision unless he typed over it
+        const fullV=(meas&&meas.dataset.full)?Number(meas.dataset.full):null;
+        const b=(fullV!==null&&isFinite(fullV))?fullV:measV;
+        const c=(nsw===null?0:nsw)*(ceil-(sw===null?0:sw));
+        const base=a+b+c;
+        // the Waste cell holds the multiplier itself (1.1 means +10%), so multiply by it directly
+        const wf=(waste===null?1:waste);
+        const total=base*wf;
+        tot.value=total.toFixed(2);
+        out.innerHTML='<div>1) '+ncirc+' × ('+ceil+' − '+panel+') = <b>'+a.toFixed(2)+'</b> m</div>'
+            +'<div>2) measured conduit = <b>'+b.toFixed(2)+'</b> m</div>'
+            +'<div>3) '+(nsw===null?0:nsw)+' × ('+ceil+' − '+(sw===null?0:sw)+') = <b>'+c.toFixed(2)+'</b> m</div>'
+            +'<div>sum = <b>'+base.toFixed(2)+'</b> m</div>'
+            +'<div>× Waste = × '+(+wf).toFixed(2)+' → <b>'+total.toFixed(2)+'</b> m</div>'
+            +(waste===null?'<div class="warn2">Waste فاضي، يعني مفيش معامل خالص. حط 1.1 لو عايز 10% زيادة.</div>':'')
+            +(waste!==null&&waste<1?'<div class="warn2">Waste أقل من 1، وده بيقلل الإجمالي مش بيزوده. لو تقصد 10% اكتب 1.1.</div>':'');
+        state.form={ceil:ceil,panel:panel,sw:sw,nsw:nsw,ncirc:ncirc,waste:waste,meas:measV,total:total,base:base,a:a,b:b,c:c,factor:wf};
+    };
+    ['f_ceil','f_panel','f_sw','f_nsw','f_ncirc','f_waste','f_meas'].forEach(id=>{const el=$('#'+id);if(el){el.oninput=calc;el.onchange=calc}});
+    calc();
+
+    const sm=$('#s_meas');
+    if(sm&&!sm.value&&state.layerTotals&&state.layerTotals.conduit&&state.layerTotals.conduit.found){
+        sm.value=state.layerTotals.conduit.totalM.toFixed(2);
+        sm.dataset.full=String(state.layerTotals.conduit.totalM);
+        if(!sm.dataset.hooked){
+            sm.dataset.hooked='1';
+            sm.addEventListener('input',e=>{if(e.isTrusted)delete sm.dataset.full;});
+        }
+    }
+    ['s_ceil','s_panel','s_sw','s_nsock','s_ncirc','s_waste','s_meas'].forEach(id=>{const el=$('#'+id);if(el){el.oninput=sockCalc;el.onchange=sockCalc}});
+    const seg=$('#discseg');
+    if(seg&&!seg.dataset.hooked){
+        seg.dataset.hooked='1';
+        for(const b of seg.querySelectorAll('button'))b.onclick=()=>setDiscipline(b.dataset.d);
+    }
+    setDiscipline(state.discipline||'light');
+    sockCalc();
+}
+
+function sockCalc(){
+    const ceil=num('s_ceil'),panel=num('s_panel'),sw=num('s_sw'),nsock=num('s_nsock'),ncirc=num('s_ncirc'),waste=num('s_waste');
+    const out=$('#sockcalc'),tot=$('#s_total');
+    if(!out||!tot)return;
+    const measEl=$('#s_meas');
+    const measV=num('s_meas');
+    if(panel===null||sw===null||nsock===null||ncirc===null||measV===null){
+        tot.value='';out.innerHTML='<span style="color:#6b7a8c">اكتب البانل وارتفاع البريزة وعدد البريزات وعدد الدواير وطول المواسير عشان يتحسب.</span>';return;
+    }
+    const fullV=(measEl&&measEl.dataset.full)?Number(measEl.dataset.full):null;
+    const meas=(fullV!==null&&isFinite(fullV))?fullV:measV;
+    const a=(2*nsock-1)*sw;
+    const b=ncirc*panel;
+    const base=a+b+meas;
+    const wf=(waste===null?1:waste);
+    const total=base*wf;
+    tot.value=total.toFixed(2);
+    out.innerHTML='<div>1) (2 × '+nsock+' − 1) × '+sw+' = <b>'+a.toFixed(2)+'</b> m</div>'
+        +'<div>2) '+ncirc+' × '+panel+' = <b>'+b.toFixed(2)+'</b> m</div>'
+        +'<div>3) measured conduit from plan = <b>'+meas.toFixed(2)+'</b> m</div>'
+        +'<div>sum = <b>'+base.toFixed(2)+'</b> m</div>'
+        +'<div>× Waste = × '+(+wf).toFixed(2)+' → <b>'+total.toFixed(2)+'</b> m</div>'
+        +(waste===null?'<div class="warn2">Waste فاضي، يعني مفيش معامل خالص. حط 1.1 لو عايز 10% زيادة.</div>':'')
+        +(waste!==null&&waste<1?'<div class="warn2">Waste أقل من 1، وده بيقلل الإجمالي مش بيزوده. لو تقصد 10% اكتب 1.1.</div>':'')
+        +(ceil===null?'<div class="warn2">ceiling height مش مستخدم في معادلة المخارج، بس سايبه في الجدول زي شيتك.</div>':'');
+    state.sock={ceil:ceil,panel:panel,sw:sw,nsock:nsock,ncirc:ncirc,waste:waste,meas:meas,a:a,b:b,base:base,total:total,factor:wf};
+}
+
+function setDiscipline(d){
+    state.discipline=d;
+    const seg=$('#discseg');
+    if(seg)for(const b of seg.querySelectorAll('button')){
+        const on=b.dataset.d===d;
+        b.classList.toggle('on',on);
+        b.style.background=on?'#0f2b46':'#ffffff';
+        b.style.color=on?'#ffffff':'#111827';
+        b.style.borderColor=on?'#0f2b46':'#dfe5ee';
+    }
+    const lt=$('#lighttable'),st=$('#socktable'),cb=$('#calcbox'),sc=$('#sockcalc');
+    if(lt)lt.style.display=d==='light'?'':'none';
+    if(cb)cb.style.display=d==='light'?'':'none';
+    if(st)st.style.display=d==='socket'?'':'none';
+    if(sc)sc.style.display=d==='socket'?'':'none';
+    if(d==='socket')sockCalc();
+    if(typeof render==='function')render();
+}
+
+function formInfo(){return state.form||null}
+function sockInfo(){return state.sock||null}
+
+function pipeInfo(){
+    const LT=state.layerTotals; if(!LT)return null;
+    return {conduit:LT.conduit,tray:LT.tray,manual:state.manual||null,unitName:LT.unitKnown?LT.unitName:'assumed mm',unitNote:LT.unitNote||''};
+}
+
+function renderPipe(){
+    const w=$('#pipewrap'); const LT=state.layerTotals;
+    if(!LT||!LT.conduit)return;
+    const C=LT.conduit,T=LT.tray;
+    w.style.display='';
+    $('#pipetotal').innerHTML=(C.found?C.totalM.toFixed(2):'0.00')+'<small>m</small>';
+    if(C.found){
+        $('#pipewhy').textContent=C.layers.length+' طبقة فيها CONDUIT، مجموع طولها المرسوم (خام، من غير أي شيل). مفيش لون ولا اختيار يدوي.';
+        $('#pipetable').innerHTML='<thead><tr><th>Layer</th><th class="n">Entities</th><th class="n">m</th></tr></thead><tbody>'
+            + C.layers.map(l=>'<tr><td>'+hesc(l.name)+'</td><td class="n">'+l.n+'</td><td class="n">'+fm(l.lenM)+'</td></tr>').join('')
+            + '<tr><td><b>TOTAL</b></td><td class="n">'+C.entities+'</td><td class="n"><b>'+fm(C.totalM)+'</b></td></tr></tbody>';
+        let w2='';
+        if(C.dupM>0.005||C.exactDup) w2+='<div class="warn">فيه خطوط فوق بعض على طبقات المواسير. الرقم المستخدم في الحساب هو الخام '+fm(C.rawM)+' متر. الرقم بعد شيل المتكرر '+fm(C.dedupM)+' متر (الفرق '+fm(C.dupM)+' متر'+(C.exactDup?('، و '+C.exactDup+' عنصر مكرر بالظبط'):'')+') معلومات بس — مش داخل في الإجمالي ومش داخل في المعادلة.</div>';
+        else w2+='<div class="ok">مفيش خطوط مرسومة فوق بعض على طبقات المواسير. الرقم المستخدم في الحساب هو الخام '+fm(C.rawM)+' متر.</div>';
+        if(C.zero.length)w2+='<div class="warn">طبقات اسمها CONDUIT وطولها صفر: '+C.zero.map(hesc).join(', ')+'.</div>';
+        $('#pipewarn').innerHTML=w2;
+    }else{
+        $('#pipewhy').textContent='مفيش أي طبقة اسمها فيه CONDUIT في الرسمة دي.';
+        $('#pipetable').innerHTML='';
+        $('#pipewarn').innerHTML='<div class="warn">مفيش لاير فيه كلمة CONDUIT في الرسمة دي، عشان كده الرقم صفر. سمّي اللاير في AutoCAD بحيث يبقى فيه CONDUIT، أو اكتب اسم اللاير تحت في الخانة والبرنامج هيجمعه.</div>';
+    }
+    $('#traytotal').innerHTML=(T&&T.found?T.totalM.toFixed(2):'0.00')+'<small>m</small>';
+    const mi=$('#pipemanual');
+    if(mi){
+        mi.oninput=()=>{
+            const q=(mi.value||'').split(',').map(x=>x.trim().toLowerCase()).filter(Boolean);
+            if(!q.length){state.manual=null;$('#manualres').textContent='—';return}
+            const hit=LT.layers.filter(l=>q.some(t=>l.name.toLowerCase().indexOf(t)>=0));
+            const tot=hit.reduce((a,l)=>a+l.lenM,0);
+            state.manual={names:hit.map(l=>l.name),total:tot,entities:hit.reduce((a,l)=>a+l.n,0),query:mi.value.trim()};
+            $('#manualres').textContent=hit.length?(hit.map(l=>l.name+' '+fm(l.lenM)).join(' + ')+' = '+fm(tot)+' m'):'مفيش لاير بالاسم ده';
+        };
+    }
+    $('#traywhy').textContent=T&&T.found?(T.layers.map(l=>l.name+' '+l.lenM.toFixed(2)).join(' | ')+' — مش داخل في إجمالي المواسير'):'مفيش طبقات TRAY أو BUSDUCT.';
+}
+
+function renderPlanType(){
+    const w=$('#planwrap'); const D=state.planType;
+    if(!D){w.style.display='none';return}
+    w.style.display='';
+    const sel=$('#planselect');
+    if(state.planChosen)sel.value=state.planChosen;
+    const show=()=>{
+        const k=state.planChosen;
+        $('#plantype').textContent=(PLAN_AR[k]||'—');
+        if(k===D.type){
+            $('#planwhy').textContent=D.ambiguous?('إشارتين متساويتين ('+D.candidates.map(c=>c.k).join(' / ')+')، اختر انت الصح'):('السبب: '+D.note+(D.confidence?' — الثقة: '+D.confidence:''));
+        }else{
+            $('#planwhy').textContent='اختيارك انت، مش اكتشاف البرنامج'+(D.type?' (البرنامج كان شايف: '+PLAN_AR[D.type]+')':'');
+        }
+    };
+    sel.onchange=()=>{state.planChosen=sel.value;show()};
+    show();
+}
+
+function renderLayerPick() {
+    const w = $('#layerpickwrap');
+    const LT = state.layerTotals;
+    if (!LT || !LT.layers.length) { w.style.display = 'none'; return; }
+    w.style.display = '';
+    $('#unitnote').textContent = LT.unitNote || ('Unit: ' + (LT.unitKnown ? LT.unitName : 'assumed mm'));
+    const pre = LT.layers.filter(l => /CONDUIT|COUNDUIT|PIPE|TRUNK|TRAY/i.test(l.name)).map(l => l.name);
+    state.ticked = new Set(pre);
+    $('#layertable').innerHTML = LT.layers.map(l =>
+        '<label class="ltrow' + (state.ticked.has(l.name) ? ' on' : '') + '" data-name="' + hesc(l.name).toLowerCase() + '">'
+        + '<input type="checkbox" data-layer="' + hesc(l.name) + '"' + (state.ticked.has(l.name) ? ' checked' : '') + '>'
+        + '<span class="ltname">' + hesc(l.name) + '</span>'
+        + '<span class="ltn">' + l.n + '</span>'
+        + '<span class="ltm">' + fm(l.lenM) + '</span></label>').join('');
+    $('#layertable').querySelectorAll('input[type=checkbox]').forEach(cb => {
+        cb.addEventListener('change', () => {
+            const nm = cb.getAttribute('data-layer');
+            if (cb.checked) state.ticked.add(nm); else state.ticked.delete(nm);
+            cb.closest('.ltrow').classList.toggle('on', cb.checked);
+            updateTicked();
+        });
+    });
+    $('#layerfilter').addEventListener('input', () => {
+        const q = $('#layerfilter').value.trim().toLowerCase();
+        $('#layertable').querySelectorAll('.ltrow').forEach(r => {
+            r.style.display = (!q || r.getAttribute('data-name').indexOf(q) >= 0) ? '' : 'none';
+        });
+    });
+    updateTicked();
+}
+
+function tickedInfo() {
+    const LT = state.layerTotals;
+    if (!LT || !state.ticked || !state.ticked.size) return null;
+    const rows = LT.layers.filter(l => state.ticked.has(l.name));
+    return { total: rows.reduce((s, l) => s + l.lenM, 0), entities: rows.reduce((s, l) => s + l.n, 0), layers: rows.map(l => ({ name: l.name, n: l.n, lenM: l.lenM })), unitName: LT.unitKnown ? LT.unitName : 'assumed mm', unitNote: LT.unitNote || '' };
+}
+
+function updateTicked() {
+    const T = tickedInfo();
+    $('#tickedtotal').innerHTML = (T ? T.total.toFixed(2) : '0.00') + '<small>m</small>';
+    $('#tickednames').textContent = T ? (T.layers.length + ' طبقة: ' + T.layers.map(l => l.name).join(' + ')) : 'مفيش طبقة مختارة';
+}
+
+function exportRows() {
+    return state.rows.map((r, i) => ({
+        code: r.code, desc: r.desc,
+        count: r.isLen ? fmtLen(r) : (r.count == null ? 0 : r.count),
+        svg: state.shapes[i] || null,
+    })).concat(state.textRows.map((r, j) => ({ code: r.code, desc: r.desc, count: r.count == null ? 0 : r.count, svg: state.shapes[state.rows.length + j] || null })));
+}
+
+function saveX() {
+    save(state.xls, (state.name || 'takeoff').replace(/\.[^.]+$/, '') + '.xlsx', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+}
+
+function refresh() {
+    const base = (state.name || 'takeoff').replace(/\.[^.]+$/, '');
+    const data = exportRows();
+    try { state.pdf = buildPdf({ rows: data, title: base, layers: state.layers, conduit: state.conduit, ticked: tickedInfo(), pipes: pipeInfo() }); } catch (e) { state.pdf = null; }
+    buildXlsx({ rows: data, title: base, layers: state.layers, conduit: state.conduit, ticked: tickedInfo(), pipes: pipeInfo() }).then(b => {
+        state.xls = b;
+        if (state.pendingX) { state.pendingX = false; saveX(); } else { setStatus('الملف جاهز. اضغط نزّل إكسيل أو نزّل PDF.'); }
+    }).catch(e => { state.xls = null; state.pendingX = false; setStatus('حصلت مشكلة في تجهيز الإكسيل: ' + e); });
+}
+
+function onFile(file) {
+    state.name = file.name; state.incl = {}; state.thumbs = {}; state.shapes = []; state.layers = null; state.conduit = null; state.layerTotals = null; state.ticked = null; state.packed = {}; state.pdf = null; state.xls = null;
+    setStatus('بقرا ' + file.name);
+    const rd = new FileReader();
+    rd.onerror = () => setStatus('مقدرتش أقرا الملف.');
+    rd.onload = () => {
+        try {
+            const buf = rd.result;
+            const head = new TextDecoder('latin1').decode(new Uint8Array(buf.slice(0, 22)));
+            if (/^AC10/.test(head)) { setStatus('الملف ده DWG. لازم تحفظه DXF ASCII من الأوتوكاد الأول.'); return; }
+            if (/AutoCAD Binary DXF/.test(head)) { setStatus('ده DXF بصيغة Binary. احفظه DXF ASCII وجرب تاني.'); return; }
+            const text = new TextDecoder('latin1').decode(new Uint8Array(buf));
+            const ents = parseDXF(text);
+            if (!ents.length) { setStatus('مفيش عناصر في قسم ENTITIES. اتأكد إن الملف DXF ASCII.'); return; }
+            const a = analyze(ents);
+            if (a.ok) { try { measureRows(text, a); } catch (e) { } }
+            state.res = a;
+            try { state.conduit = measureConduit(text, a); } catch (e) { state.conduit = null; }
+            try { state.layerTotals = measureLayerTotals(text); } catch (e) { state.layerTotals = null; }
+            try { state.planType = detectPlanType(text); state.planChosen = state.planType && state.planType.type; } catch (e) { state.planType = null; state.planChosen = null; }
+            try { state.ceiling = detectCeiling(text); } catch (e) { state.ceiling = null; }
+            try { state.layers = measureLayers(text, a.ok ? a : null); } catch (e) { state.layers = null; }
+            const hasCond = !!(state.conduit && state.conduit.found.length);
+            if (!a.ok) {
+                $('#nores').style.display = '';
+                renderBlocks(a);
+                state.rows = []; state.textRows = []; state.shapes = [];
+                if (hasCond || state.layers) {
+                    $('#counts').style.display = 'none';
+                    renderPlanType(); renderCeiling(); renderPipe(); renderForm(); renderConduit(); renderLayerPick(); renderLayers(); compute();
+                    $('#result').style.display = '';
+                    $('#fileinfo').textContent = file.name;
+                    setStatus(hasCond ? 'مفيش جدول SYMBOL/DESCRIPTION فمفيش جدول عدد، بس طول المواسير اتحسب من لون اللجند. نزّل إكسيل أو PDF.' : 'مفيش جدول SYMBOL/DESCRIPTION فمفيش جدول عدد. الأطوال حسب الطبقة تحت.');
+                    refresh();
+                } else { setStatus('مقدرتش ألاقي جدول الليجند (SYMBOL و DESCRIPTION) في الملف.'); }
+                return;
+            }
+            $('#counts').style.display = '';
+            $('#nores').style.display = 'none';
+            state.rows = a.rows.filter(r => r.kind !== 'text');
+            state.textRows = a.rows.filter(r => r.kind === 'text');
+            const names = a.rows.filter(r => r.kind === 'block').map(r => r.code);
+            try { state.thumbs = buildThumbs(text, names); } catch (e) { state.thumbs = {}; }
+            try { state.shapes = buildShapes(text, state.rows.concat(state.textRows)); } catch (e) { state.shapes = []; }
+            try { state.packed = packShapes(text, names); } catch (e) { state.packed = {}; }
+            renderPlanType();
+            renderCeiling();
+            renderPipe();
+            renderForm();
+            renderConduit();
+            renderLayerPick();
+            renderLayers();
+            compute(); render();
+            setStatus('الملف جاهز. اضغط نزّل إكسيل أو نزّل PDF.');
+            refresh();
+            $('#result').style.display = '';
+            $('#fileinfo').textContent = file.name;
+        } catch (e) { setStatus('حصلت مشكلة في قراية الملف: ' + e); }
+    };
+    rd.readAsArrayBuffer(file);
+}
+
+function renderBlocks(a) {
+    $('#blocks').innerHTML = a.blocks.map(b => '<tr><td class="code">' + hesc(b.name) + '</td><td>' + hesc(b.layer) + '</td><td class="num">' + b.count + '</td></tr>').join('');
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    const input = $('#file');
+    input.addEventListener('change', () => { const f = input.files && input.files[0]; if (f) onFile(f); });
+    $('#dlx').addEventListener('click', () => {
+        if (!state.xls) { state.pendingX = true; setStatus('بجهز الإكسيل... التنزيل هيبدأ لوحده'); return; }
+        saveX();
+    });
+    $('#dlp').addEventListener('click', () => {
+        if (!state.pdf) { setStatus('بجهز الـ PDF... جرب تاني بعد لحظة'); return; }
+        save(state.pdf, (state.name || 'takeoff').replace(/\.[^.]+$/, '') + '.pdf', 'application/pdf');
+    });
+    $('#copy').addEventListener('click', () => {
+        const L = ['Code\tDescription\tCount'];
+        for (const r of state.rows) L.push([r.code, r.desc, r.isLen ? fmtLen(r) : (r.count == null ? 0 : r.count)].join('\t'));
+        L.push('Total\t\t' + state.total);
+        for (const r of state.textRows) L.push([r.code, r.desc, r.count == null ? 0 : r.count].join('\t'));
+        const ta = document.createElement('textarea');
+        ta.value = L.join('\n'); document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); setStatus('الجدول اتنسخ'); } catch (e) { setStatus('النسخ مش متاح، جرب تحدد الجدول بإيدك'); }
+        ta.remove();
+    });
+});
+
+</script>
+<script>
+/* view-only glue: title, first state */
+(function(){
+  var c=window.PAGE_COPY||{};
+  var h=document.getElementById('page-title'), sub=document.getElementById('page-sub');
+  if(h) h.textContent=c.heading||'';
+  if(sub) sub.textContent=c.subtitle||'';
+  var by=document.getElementById('page-byline');
+  if(by) by.textContent=c.byline||'';
+  if(c.tabTitle) document.title=c.tabTitle;
+  var empty=document.getElementById('empty'), res=document.getElementById('result');
+  if(!empty||!res) return;
+  var sync=function(){ empty.style.display=(res.style.display==='none')?'':'none'; };
+  sync();
+  new MutationObserver(sync).observe(res,{attributes:true,attributeFilter:['style']});
+})();
+</script>
+</body>
+</html>
